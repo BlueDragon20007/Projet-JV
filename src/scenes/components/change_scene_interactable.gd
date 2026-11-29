@@ -15,4 +15,4 @@ func _on_interacted(interactor) -> void:
 		return
 
 	if required_role == "" or interactor.current_host and interactor.current_host.role == required_role:
-		get_tree().change_scene_to_file(target_scene)
+		GameManager.change_scene(target_scene)

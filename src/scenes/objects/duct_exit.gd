@@ -1,9 +1,6 @@
 class_name DuctExit
 extends Node2D
 
-## Exit portal at the end of a duct crawl scene.
-## Press E to transition to the next level scene.
-
 @export_file("*.tscn") var target_scene: String = ""
 
 @onready var interactable_component: Node2D = $InteractableComponent

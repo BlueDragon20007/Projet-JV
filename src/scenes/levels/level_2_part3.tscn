@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://07slha5dpy2f"]
 
 [ext_resource type="Texture2D" uid="uid://dlyi5hdob6dj4" path="res://assets/backgrounds/white_house_interior.png" id="1_bg"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/white_house_bg_oval_office.png" id="2_oval_bg"]
+[ext_resource type="Texture2D" uid="uid://bufluqeadkevh" path="res://assets/backgrounds/white_house_bg_oval_office.png" id="2_oval_bg"]
 [ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="3_para"]
 [ext_resource type="PackedScene" uid="uid://4mexxnq7u1aw" path="res://scenes/components/change_scene_interactable.tscn" id="4_chg"]
 [ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="5_pause"]
@@ -12,38 +12,38 @@
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wall"]
 b = Vector2(0, 360)
 
-[node name="Level2Part3" type="Node2D"]
+[node name="Level2Part3" type="Node2D" unique_id=996335011]
 
-[node name="Background" type="Node2D" parent="."]
+[node name="Background" type="Node2D" parent="." unique_id=511647512]
 
-[node name="Corridor1" type="Sprite2D" parent="Background"]
+[node name="Corridor1" type="Sprite2D" parent="Background" unique_id=262880103]
 texture = ExtResource("1_bg")
 centered = false
 
-[node name="Corridor2" type="Sprite2D" parent="Background"]
+[node name="Corridor2" type="Sprite2D" parent="Background" unique_id=1678903344]
 position = Vector2(640, 0)
 texture = ExtResource("2_oval_bg")
 centered = false
 
-[node name="Floor" type="StaticBody2D" parent="."]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1392302362]
 position = Vector2(0, 335)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=668191873]
 shape = SubResource("WorldBoundaryShape2D_floor")
 
-[node name="LeftWall" type="StaticBody2D" parent="."]
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1977884597]
 position = Vector2(16, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=966907958]
 shape = SubResource("SegmentShape2D_wall")
 
-[node name="RightWall" type="StaticBody2D" parent="."]
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=883997584]
 position = Vector2(1205, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1042945636]
 shape = SubResource("SegmentShape2D_wall")
 
-[node name="PlaceholderLabel" type="Label" parent="."]
+[node name="PlaceholderLabel" type="Label" parent="." unique_id=424968576]
 offset_left = 170.0
 offset_top = 140.0
 offset_right = 470.0
@@ -53,26 +53,26 @@ text = "ÉPREUVE 3 - À VENIR
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OvalOfficeDoor" type="Node2D" parent="."]
+[node name="OvalOfficeDoor" type="Node2D" parent="." unique_id=969632689]
 position = Vector2(1122, 335)
 
-[node name="ChangeSceneInteractable" parent="OvalOfficeDoor" instance=ExtResource("4_chg")]
-position = Vector2(0, -60)
+[node name="ChangeSceneInteractable" parent="OvalOfficeDoor" unique_id=1180582271 instance=ExtResource("4_chg")]
+position = Vector2(-0.5, -86)
 target_scene = "res://scenes/levels/level_3.tscn"
 required_role = ""
 max_distance = 80.0
 
-[node name="Parasite" parent="." instance=ExtResource("3_para")]
+[node name="Parasite" parent="." unique_id=795844983 instance=ExtResource("3_para")]
 position = Vector2(70, 314)
 
-[node name="Camera2D" parent="Parasite" index="3"]
+[node name="Camera2D" parent="Parasite" index="3" unique_id=2106198248]
 limit_left = 0
 limit_top = 120
 limit_right = 1280
 limit_bottom = 480
 
-[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+[node name="PauseMenu" parent="." unique_id=1849261509 instance=ExtResource("5_pause")]
 
-[node name="DebugOverlay" parent="." instance=ExtResource("6_debug")]
+[node name="DebugOverlay" parent="." unique_id=1943017861 instance=ExtResource("6_debug")]
 
 [editable path="Parasite"]

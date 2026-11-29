@@ -53,6 +53,7 @@ shape = SubResource("SegmentShape2D_wall")
 
 [node name="Elevator" parent="." unique_id=1016273788 instance=ExtResource("6_elev")]
 position = Vector2(1105, 335)
+target_scene = "res://scenes/levels/level_2_part3.tscn"
 
 [node name="HostCivilian1" parent="." unique_id=1977597270 instance=ExtResource("4_civ")]
 position = Vector2(150, 308)

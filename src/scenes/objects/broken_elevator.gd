@@ -23,7 +23,7 @@ func _on_interacted(interactor) -> void:
 			_repair()
 		return
 		
-	get_tree().change_scene_to_file(target_scene)
+	GameManager.change_scene(target_scene)
 
 func _repair() -> void:
 	is_broken = false
