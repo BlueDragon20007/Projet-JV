@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dh5mrdcms4p0g"]
+
+[ext_resource type="Script" uid="uid://cea1852a8b4a" path="res://scenes/objects/broken_elevator.gd" id="1_elev"]
+[ext_resource type="PackedScene" uid="uid://cy5446qbvkfvf" path="res://scenes/components/interactable_component.tscn" id="2_int"]
+
+[node name="BrokenElevator" type="Node2D" unique_id=1263334441]
+script = ExtResource("1_elev")
+
+[node name="FixedSign" type="ColorRect" parent="." unique_id=1444686273]
+visible = false
+offset_left = -18.0
+offset_top = -220.0
+offset_right = 21.0
+offset_bottom = -212.0
+color = Color(0.08, 0.16, 0.1, 1)
+
+[node name="Led" type="ColorRect" parent="FixedSign" unique_id=1596203564]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 37.0
+offset_bottom = 7.0
+color = Color(0.2, 0.95, 0.45, 1)
+
+[node name="InteractableComponent" parent="." unique_id=1820284392 instance=ExtResource("2_int")]
+max_distance = 75.0
+
+[node name="Sprite2D" parent="InteractableComponent" index="0" unique_id=1549141649]
+position = Vector2(0, -140)
+
+[editable path="InteractableComponent"]

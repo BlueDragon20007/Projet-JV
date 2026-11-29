@@ -13,6 +13,9 @@ func enter():
 	wait_timer = randf_range(1, 5)
 
 func physics_update(delta: float) -> void:
+	if host is HostGuard and (host as HostGuard).stationary:
+		return
+		
 	wait_timer -= delta
 	if wait_timer <= 0:
 		Transitioned.emit(self, "walk")

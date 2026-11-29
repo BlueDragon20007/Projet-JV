@@ -11,8 +11,8 @@ func _ready() -> void:
 	interactable_component.max_distance = max_distance
 
 func _on_interacted(interactor) -> void:
-	if not interactor or not interactor.current_host:
+	if not interactor:
 		return
-		
-	if interactor.current_host.role == required_role or required_role == "":
+
+	if required_role == "" or interactor.current_host and interactor.current_host.role == required_role:
 		get_tree().change_scene_to_file(target_scene)

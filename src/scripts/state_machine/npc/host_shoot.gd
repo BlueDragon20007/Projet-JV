@@ -10,7 +10,7 @@ func enter() -> void:
 	host.velocity.x = 0.0
 
 func physics_update(delta: float) -> void:
-	var parasite = host._visible_parasite()
+	var parasite = host._visible_threat()
 	
 	if parasite == null:
 		Transitioned.emit(self, "idle")

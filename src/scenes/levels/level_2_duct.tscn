@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_2_duct.png" id="1_bg"]
+[ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="2_para"]
+[ext_resource type="PackedScene" path="res://scenes/objects/duct_exit.tscn" id="3_exit"]
+[ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="5_debug"]
+
+[sub_resource type="RectangleShape2D" id="Rect_wall_l"]
+size = Vector2(24, 360)
+
+[sub_resource type="RectangleShape2D" id="Rect_wall_r"]
+size = Vector2(24, 360)
+
+[sub_resource type="RectangleShape2D" id="Rect_f1"]
+size = Vector2(192, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_f2"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_f3"]
+size = Vector2(128, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_f4"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_f5"]
+size = Vector2(64, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_f6"]
+size = Vector2(232, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_f7"]
+size = Vector2(44, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_f8"]
+size = Vector2(100, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_f9"]
+size = Vector2(168, 192)
+
+[sub_resource type="RectangleShape2D" id="Rect_f10"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_f11"]
+size = Vector2(112, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_shelf_l"]
+size = Vector2(60, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_shelf_r"]
+size = Vector2(80, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect_c1"]
+size = Vector2(168, 192)
+
+[sub_resource type="RectangleShape2D" id="Rect_c2"]
+size = Vector2(280, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_c3"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_c4"]
+size = Vector2(32, 192)
+
+[sub_resource type="RectangleShape2D" id="Rect_c5"]
+size = Vector2(168, 224)
+
+[sub_resource type="RectangleShape2D" id="Rect_c6"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_c7"]
+size = Vector2(272, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_c8"]
+size = Vector2(40, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_c9"]
+size = Vector2(112, 152)
+
+[node name="Level2Duct" type="Node2D"]
+
+[node name="DuctMap" type="Sprite2D" parent="."]
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="DuctCollision" type="StaticBody2D" parent="."]
+
+[node name="LeftWall" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(12, 180)
+shape = SubResource("Rect_wall_l")
+
+[node name="RightWall" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(1268, 180)
+shape = SubResource("Rect_wall_r")
+
+[node name="Floor1" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(120, 312)
+shape = SubResource("Rect_f1")
+
+[node name="Floor2" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(248, 296)
+shape = SubResource("Rect_f2")
+
+[node name="Floor3" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(344, 280)
+shape = SubResource("Rect_f3")
+
+[node name="Floor4" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(440, 296)
+shape = SubResource("Rect_f4")
+
+[node name="Floor5" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(504, 312)
+shape = SubResource("Rect_f5")
+
+[node name="Floor6" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(652, 328)
+shape = SubResource("Rect_f6")
+
+[node name="Floor7" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(790, 312)
+shape = SubResource("Rect_f7")
+
+[node name="Floor8" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(862, 296)
+shape = SubResource("Rect_f8")
+
+[node name="Floor9" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(996, 264)
+shape = SubResource("Rect_f9")
+
+[node name="Floor10" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(1112, 280)
+shape = SubResource("Rect_f10")
+
+[node name="Floor11" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(1200, 296)
+shape = SubResource("Rect_f11")
+
+[node name="ShelfLeft" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(766, 206)
+shape = SubResource("Rect_shelf_l")
+
+[node name="UpperDuctLip" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(872, 174)
+shape = SubResource("Rect_shelf_r")
+
+[node name="Ceil1" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(108, 96)
+shape = SubResource("Rect_c1")
+
+[node name="Ceil2" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(332, 64)
+shape = SubResource("Rect_c2")
+
+[node name="Ceil3" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(504, 80)
+shape = SubResource("Rect_c3")
+
+[node name="Ceil4" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(552, 96)
+shape = SubResource("Rect_c4")
+
+[node name="Ceil5" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(652, 112)
+shape = SubResource("Rect_c5")
+
+[node name="Ceil6" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(784, 32)
+shape = SubResource("Rect_c6")
+
+[node name="Ceil7" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(968, 48)
+shape = SubResource("Rect_c7")
+
+[node name="Ceil8" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(1124, 64)
+shape = SubResource("Rect_c8")
+
+[node name="Ceil9" type="CollisionShape2D" parent="DuctCollision"]
+position = Vector2(1200, 76)
+shape = SubResource("Rect_c9")
+
+[node name="DuctExit" parent="." instance=ExtResource("3_exit")]
+position = Vector2(1230, 206)
+target_scene = "res://scenes/levels/level_2_part2.tscn"
+
+[node name="Parasite" parent="." instance=ExtResource("2_para")]
+position = Vector2(56, 250)
+
+[node name="Camera2D" parent="Parasite" index="3"]
+limit_left = 0
+limit_top = 120
+limit_right = 1280
+limit_bottom = 480
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("5_debug")]
+
+[editable path="Parasite"]

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://clhshl1myjfpr"]
+
+[ext_resource type="Texture2D" uid="uid://dlyi5hdob6dj4" path="res://assets/backgrounds/white_house_interior.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://bkwl7516alkv1" path="res://assets/backgrounds/white_house_bg_entrance.png" id="2_ent_bg"]
+[ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="3_para"]
+[ext_resource type="PackedScene" uid="uid://dixp8v7cruhka" path="res://scenes/characters/hosts/host_civilian.tscn" id="4_civ"]
+[ext_resource type="PackedScene" uid="uid://bqbc6c54ni0ij" path="res://scenes/characters/hosts/host_guard.tscn" id="5_guard"]
+[ext_resource type="PackedScene" uid="uid://dv1vhge3cenul" path="res://scenes/objects/bio_scanner.tscn" id="6_scanner"]
+[ext_resource type="PackedScene" uid="uid://x33tvsb8yu5p" path="res://scenes/objects/vent_scene_portal.tscn" id="7_vent"]
+[ext_resource type="Texture2D" uid="uid://bt6togcdpeu0b" path="res://assets/objects/checkpoint_partition.png" id="7_ysd56"]
+[ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="10_debug"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wall"]
+b = Vector2(0, 360)
+
+[node name="Level2Part1" type="Node2D" unique_id=1449250755]
+
+[node name="Background" type="Node2D" parent="." unique_id=991408535]
+
+[node name="Corridor1" type="Sprite2D" parent="Background" unique_id=1308355954]
+texture = ExtResource("2_ent_bg")
+centered = false
+
+[node name="Corridor2" type="Sprite2D" parent="Background" unique_id=363833663]
+position = Vector2(640, 0)
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="Corridor3" type="Sprite2D" parent="Background" unique_id=155419704]
+position = Vector2(1280, 0)
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=2066510020]
+position = Vector2(0, 335)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=146443715]
+shape = SubResource("WorldBoundaryShape2D_floor")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=602547159]
+position = Vector2(62, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=2023858725]
+shape = SubResource("SegmentShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1317804429]
+position = Vector2(1420, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1351168374]
+shape = SubResource("SegmentShape2D_wall")
+
+[node name="VentIn" parent="." unique_id=2088813978 instance=ExtResource("7_vent")]
+position = Vector2(752, 258)
+scale = Vector2(0.5, 0.5)
+target_scene = "res://scenes/levels/level_2_duct.tscn"
+
+[node name="Sprite2D" parent="VentIn/InteractableComponent" parent_id_path=PackedInt32Array(2088813978, 870092940) index="0" unique_id=1549141649]
+position = Vector2(0, -30)
+scale = Vector2(2, 2)
+
+[node name="ScannerFrame" type="Sprite2D" parent="." unique_id=283959633]
+position = Vector2(962, 170)
+texture = ExtResource("7_ysd56")
+
+[node name="HostCivilian1" parent="." unique_id=1122350898 instance=ExtResource("4_civ")]
+position = Vector2(340, 308)
+
+[node name="HostGuard1" parent="." unique_id=1926212474 instance=ExtResource("5_guard")]
+position = Vector2(1100, 308)
+stationary = true
+facing_left = true
+
+[node name="Parasite" parent="." unique_id=660596223 instance=ExtResource("3_para")]
+position = Vector2(140, 314)
+
+[node name="Camera2D" parent="Parasite" index="3" unique_id=2106198248]
+limit_left = 0
+limit_top = 120
+limit_right = 1420
+limit_bottom = 480
+
+[node name="BioScanner" parent="." unique_id=316419918 instance=ExtResource("6_scanner")]
+position = Vector2(921, 336)
+
+[node name="PauseMenu" parent="." unique_id=798637553 instance=ExtResource("9_pause")]
+
+[node name="DebugOverlay" parent="." unique_id=460051168 instance=ExtResource("10_debug")]
+
+[editable path="VentIn"]
+[editable path="VentIn/InteractableComponent"]
+[editable path="Parasite"]

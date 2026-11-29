@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bj2nacsvaruyc"]
+
+[ext_resource type="Texture2D" uid="uid://dlyi5hdob6dj4" path="res://assets/backgrounds/white_house_interior.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://xtnqt6uou7tt" path="res://assets/backgrounds/white_house_bg_elevator.png" id="2_elev_bg"]
+[ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="3_para"]
+[ext_resource type="Texture2D" uid="uid://tyukvacpb30w" path="res://assets/objects/vent_grille.png" id="3_yqouf"]
+[ext_resource type="PackedScene" uid="uid://dixp8v7cruhka" path="res://scenes/characters/hosts/host_civilian.tscn" id="4_civ"]
+[ext_resource type="PackedScene" path="res://scenes/characters/hosts/host_engineer.tscn" id="5_eng"]
+[ext_resource type="PackedScene" uid="uid://dh5mrdcms4p0g" path="res://scenes/objects/broken_elevator.tscn" id="6_elev"]
+[ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="9_debug"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wall"]
+b = Vector2(0, 360)
+
+[node name="Level2Part2" type="Node2D" unique_id=772129678]
+
+[node name="Background" type="Node2D" parent="." unique_id=588707339]
+
+[node name="Corridor1" type="Sprite2D" parent="Background" unique_id=1183416567]
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="Corridor2" type="Sprite2D" parent="Background" unique_id=2047313594]
+position = Vector2(640, 0)
+texture = ExtResource("2_elev_bg")
+centered = false
+
+[node name="Vent" type="Sprite2D" parent="Background" unique_id=631495189]
+position = Vector2(112, 258)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_yqouf")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=93326204]
+position = Vector2(0, 335)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1509796179]
+shape = SubResource("WorldBoundaryShape2D_floor")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=405247037]
+position = Vector2(16, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=679543118]
+shape = SubResource("SegmentShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=308733714]
+position = Vector2(1264, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1337595618]
+shape = SubResource("SegmentShape2D_wall")
+
+[node name="Elevator" parent="." unique_id=1016273788 instance=ExtResource("6_elev")]
+position = Vector2(1105, 335)
+
+[node name="HostCivilian1" parent="." unique_id=1977597270 instance=ExtResource("4_civ")]
+position = Vector2(150, 308)
+
+[node name="HostEngineer" parent="." unique_id=18302336 instance=ExtResource("5_eng")]
+position = Vector2(700, 308)
+
+[node name="Parasite" parent="." unique_id=1308481 instance=ExtResource("3_para")]
+position = Vector2(112, 274)
+
+[node name="Camera2D" parent="Parasite" index="3" unique_id=2106198248]
+limit_left = 0
+limit_top = 120
+limit_right = 1280
+limit_bottom = 480
+
+[node name="PauseMenu" parent="." unique_id=949471638 instance=ExtResource("8_pause")]
+
+[node name="DebugOverlay" parent="." unique_id=1507655029 instance=ExtResource("9_debug")]
+
+[editable path="Parasite"]

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bosdpgt6es66" path="res://assets/characters/parasite_parts/parasite_leg.png" id="4_783am"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_46w7f"]
-size = Vector2(20, 15)
+size = Vector2(17, 11)
 
 [sub_resource type="Animation" id="Animation_3px0q"]
 length = 0.001
@@ -144,7 +144,7 @@ script = ExtResource("1_ywyf0")
 [node name="InteractorComponent" parent="." unique_id=1168251629 instance=ExtResource("2_3px0q")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1572625013]
-position = Vector2(0, -2.5)
+position = Vector2(-1.5, -0.5)
 shape = SubResource("RectangleShape2D_46w7f")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=575974172]

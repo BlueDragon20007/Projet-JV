@@ -42,7 +42,7 @@ const ground_level := 22
 func _ready() -> void:
 	#seed(123456)
 	var start_cell = Vector2i(2, ground_level)
-	generate_city(start_cell, 40, min_spacing, max_spacing)
+	generate_city(start_cell, 95, min_spacing, max_spacing)
 
 func generate_city(start_pos: Vector2i, total_distance: int, min_dist: int = 1, max_dist: int = 3):
 	var current_x = start_pos.x
@@ -51,6 +51,8 @@ func generate_city(start_pos: Vector2i, total_distance: int, min_dist: int = 1, 
 	while distance_covered < total_distance:
 		var style_name = ["brick", "glass"].pick_random()
 		var width = randi_range(5, 7) * 2
+		if distance_covered + width > total_distance:
+			break
 		var floors = randi_range(2, 5)
 			
 		var tile: Vector2i

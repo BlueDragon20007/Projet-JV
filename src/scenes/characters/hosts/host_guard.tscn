@@ -7,8 +7,9 @@
 
 [node name="HostGuard" unique_id=1525804536 instance=ExtResource("1_5dpma")]
 script = ExtResource("2_mio1k")
+stationary = false
 scream_sounds = Array[AudioStream]([])
-role = ""
+role = "guard"
 
 [node name="Sprite2D" parent="." index="0" unique_id=1666310450]
 texture = ExtResource("3_mio1k")

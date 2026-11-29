@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/vent_portal.gd" id="1_vent"]
+[ext_resource type="Texture2D" path="res://assets/objects/vent_grille.png" id="2_grille"]
+[ext_resource type="PackedScene" uid="uid://cy5446qbvkfvf" path="res://scenes/components/interactable_component.tscn" id="3_int"]
+
+[node name="VentPortal" type="Node2D"]
+script = ExtResource("1_vent")
+
+[node name="GrateSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_grille")
+
+[node name="InteractableComponent" parent="." instance=ExtResource("3_int")]
+max_distance = 72.0
+
+[node name="Sprite2D" parent="InteractableComponent" index="0"]
+position = Vector2(0, -28)
+
+[editable path="InteractableComponent"]
