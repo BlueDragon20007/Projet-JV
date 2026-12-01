@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://dvhu57h751nmx"]
+
+[ext_resource type="Script" uid="uid://dx7n0kdose6jv" path="res://scenes/menus/instructions_menu.gd" id="1_instr"]
+[ext_resource type="Texture2D" uid="uid://cai8ffk8rqbf1" path="res://assets/backgrounds/menu.png" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://djryijyewc5e6" path="res://assets/fonts/alagard.ttf" id="3_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09, 0.04, 0.14, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5940502, 0.00027569293, 0.59949815, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sep"]
+color = Color(0.594, 0, 0.599, 0.6)
+
+[node name="InstructionsMenu" type="Control" unique_id=1281526502]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_instr")
+
+[node name="Background" type="TextureRect" parent="." unique_id=637882817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 3
+
+[node name="Dim" type="ColorRect" parent="." unique_id=479108588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18, 0.04, 0.16, 0.62)
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=1317950089]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("3_font")
+bbcode_enabled = true
+text = "[center][font_size=32][outline_size=12][outline_color=#08080c][color=#f4a3f8]INSTRUCTIONS[/color][/outline_color][/outline_size][/font_size][/center]"
+
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=1775127375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 12
+
+[node name="MainVBox" type="VBoxContainer" parent="ContentMargin" unique_id=1653207860]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="CardPanel" type="PanelContainer" parent="ContentMargin/MainVBox" unique_id=331918567]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="CardVBox" type="VBoxContainer" parent="ContentMargin/MainVBox/CardPanel" unique_id=1188641163]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GoalTitle" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox" unique_id=1018515765]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.639, 0.973, 1)
+theme_override_font_sizes/font_size = 16
+text = "But du jeu"
+
+[node name="GoalText" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox" unique_id=742854861]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "Incarnez une puce parasite infiltrée dans la Maison-Blanche. Possédez des hôtes pour franchir les obstacles, atteindre le Président et appuyer sur le bouton rouge !"
+autowrap_mode = 3
+
+[node name="Separator" type="HSeparator" parent="ContentMargin/MainVBox/CardPanel/CardVBox" unique_id=1742283902]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_sep")
+
+[node name="ControlsTitle" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox" unique_id=844129215]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.639, 0.973, 1)
+theme_override_font_sizes/font_size = 16
+text = "Commandes"
+
+[node name="ControlsRow" type="HBoxContainer" parent="ContentMargin/MainVBox/CardPanel/CardVBox" unique_id=1036740912]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="LeftGrid" type="GridContainer" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow" unique_id=788947376]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="MoveLabel" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/LeftGrid" unique_id=862861602]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "Se déplacer :"
+
+[node name="MoveKeys" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/LeftGrid" unique_id=117134631]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_font_sizes/font_size = 13
+text = "A / D ou flèches"
+
+[node name="JumpLabel" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/LeftGrid" unique_id=489418878]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "Sauter :"
+
+[node name="JumpKeys" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/LeftGrid" unique_id=566644541]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_font_sizes/font_size = 13
+text = "W / Espace"
+
+[node name="InteractLabel" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/LeftGrid" unique_id=1382246850]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "Interagir :"
+
+[node name="InteractKeys" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/LeftGrid" unique_id=1710653979]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_font_sizes/font_size = 13
+text = "E"
+
+[node name="RightGrid" type="GridContainer" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow" unique_id=485322573]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="ExitHostLabel" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/RightGrid" unique_id=937437509]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "Quitter un hôte :"
+
+[node name="ExitHostKeys" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/RightGrid" unique_id=179647443]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_font_sizes/font_size = 13
+text = "Q"
+
+[node name="PauseLabel" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/RightGrid" unique_id=893701503]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "Pause :"
+
+[node name="PauseKeys" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/RightGrid" unique_id=887194206]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_font_sizes/font_size = 13
+text = "P / Échap"
+
+[node name="BackButton" type="Button" parent="ContentMargin/MainVBox" unique_id=2128752415]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Retour"

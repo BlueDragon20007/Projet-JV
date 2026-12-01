@@ -42,6 +42,11 @@ layout_mode = 2
 theme_override_styles/normal = ExtResource("3_imvie")
 text = "Jouer"
 
+[node name="InstructionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1987451203]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Instructions"
+
 [node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1567402972]
 unique_name_in_owner = true
 layout_mode = 2

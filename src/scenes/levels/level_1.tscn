@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://72uqima55844"]
 
+[ext_resource type="Script" uid="uid://ccp1ywcoxnjtb" path="res://scenes/levels/level_1.gd" id="1_np2pn"]
 [ext_resource type="Texture2D" uid="uid://bsc304fyq5moi" path="res://assets/GandalfHardcore City Tiles/City background sky.png" id="1_nsrm0"]
 [ext_resource type="Texture2D" uid="uid://ggg5xgh1lc0r" path="res://assets/GandalfHardcore City Tiles/City background layer1.png" id="2_x42e6"]
 [ext_resource type="Texture2D" uid="uid://80drmmkcwctd" path="res://assets/GandalfHardcore City Tiles/City background layer2.png" id="3_6761a"]
@@ -11,6 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://bqbc6c54ni0ij" path="res://scenes/characters/hosts/host_guard.tscn" id="7_excbq"]
 [ext_resource type="PackedScene" uid="uid://4mexxnq7u1aw" path="res://scenes/components/change_scene_interactable.tscn" id="7_s8va5"]
 [ext_resource type="Script" uid="uid://cwv2cxljnafah" path="res://scripts/procedural/builder_generator.gd" id="9_dga24"]
+[ext_resource type="Texture2D" uid="uid://faeg5ps1i226" path="res://assets/icon.svg" id="12_bahl2"]
+[ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="13_np2pn"]
+[ext_resource type="PackedScene" uid="uid://dixp8v7cruhka" path="res://scenes/characters/hosts/host_civilian.tscn" id="14_v6ha0"]
+[ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="15_gmpev"]
+[ext_resource type="PackedScene" uid="uid://cvkn54jvgyiij" path="res://scenes/characters/hosts/host_muscular.tscn" id="16_mkypq"]
+[ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="17_ndtll"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6761a"]
 texture = ExtResource("4_x42e6")
@@ -1026,7 +1033,11 @@ sources/0 = SubResource("TileSetAtlasSource_excbq")
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_46w7f"]
 b = Vector2(0, 350)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h2jl"]
+size = Vector2(1188, 23)
+
 [node name="Level1" type="Node2D" unique_id=1909810422]
+script = ExtResource("1_np2pn")
 
 [node name="Background" type="Node2D" parent="." unique_id=1686050720]
 
@@ -1092,7 +1103,7 @@ texture = ExtResource("6_oc4kc")
 position = Vector2(0, 200)
 scale = Vector2(3.3333333, 3.3333333)
 target_scene = "res://scenes/levels/level_2_part1.tscn"
-required_role = ""
+required_role = "guard"
 max_distance = 60.0
 
 [node name="InteractableComponent" parent="WhiteHouse/ChangeSceneInteractable" index="0" unique_id=2036713416]
@@ -1115,12 +1126,50 @@ position = Vector2(2100, 0)
 shape = SubResource("SegmentShape2D_46w7f")
 
 [node name="HostGuard" parent="." unique_id=1525804536 instance=ExtResource("7_excbq")]
-position = Vector2(457, 325)
+position = Vector2(997, 325)
 facing_left = false
 
 [node name="HostGuard2" parent="." unique_id=524689542 instance=ExtResource("7_excbq")]
 position = Vector2(1826, 327)
 stationary = true
 facing_left = true
+
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=1266944661]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=355199302]
+position = Vector2(365, 336)
+shape = SubResource("RectangleShape2D_7h2jl")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=701735796]
+position = Vector2(357, 330.50003)
+scale = Vector2(9.21875, 0.2890625)
+texture = ExtResource("12_bahl2")
+
+[node name="Parasite" parent="." unique_id=1342676814 instance=ExtResource("13_np2pn")]
+position = Vector2(342, 331)
+
+[node name="HostCivilian" parent="." unique_id=1123364225 instance=ExtResource("14_v6ha0")]
+position = Vector2(193, 307)
+role = ""
+
+[node name="HostCivilian2" parent="." unique_id=683752390 instance=ExtResource("14_v6ha0")]
+position = Vector2(127, 312)
+role = ""
+
+[node name="HostCivilian3" parent="." unique_id=1431751273 instance=ExtResource("14_v6ha0")]
+position = Vector2(228, 307)
+role = ""
+
+[node name="PauseMenu" parent="." unique_id=347215819 instance=ExtResource("15_gmpev")]
+
+[node name="HostMuscular" parent="." unique_id=428853510 instance=ExtResource("16_mkypq")]
+position = Vector2(160, 307)
+
+[node name="DebugOverlay" parent="." unique_id=142661693 instance=ExtResource("17_ndtll")]
+
+[node name="HostCivilian4" parent="." unique_id=1102912574 instance=ExtResource("14_v6ha0")]
+position = Vector2(271, 314)
 
 [editable path="WhiteHouse/ChangeSceneInteractable"]

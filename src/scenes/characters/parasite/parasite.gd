@@ -6,15 +6,10 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
+const DEFEAT_MENU := "res://scenes/menus/defeat_menu.tscn"
+
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
-
-#enum State {
-	#NORMAL,
-	#POSSESSING
-#}
-#
-#var current_state: States
 
 var current_host = null
 
@@ -77,4 +72,4 @@ func _interacted(interactable):
 			collision_shape.set_deferred("disabled", true)
 
 func die() -> void:
-	get_tree().reload_current_scene()
+	GameManager.change_scene(DEFEAT_MENU)

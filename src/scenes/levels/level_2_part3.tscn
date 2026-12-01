@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://4mexxnq7u1aw" path="res://scenes/components/change_scene_interactable.tscn" id="4_chg"]
 [ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="6_debug"]
+[ext_resource type="PackedScene" uid="uid://bqbc6c54ni0ij" path="res://scenes/characters/hosts/host_guard.tscn" id="7_v08ud"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
 
@@ -43,16 +44,6 @@ position = Vector2(1205, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1042945636]
 shape = SubResource("SegmentShape2D_wall")
 
-[node name="PlaceholderLabel" type="Label" parent="." unique_id=424968576]
-offset_left = 170.0
-offset_top = 140.0
-offset_right = 470.0
-offset_bottom = 200.0
-text = "ÉPREUVE 3 - À VENIR
-(Étage exécutif - dernière zone avant le bureau)"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="OvalOfficeDoor" type="Node2D" parent="." unique_id=969632689]
 position = Vector2(1122, 335)
 
@@ -74,5 +65,13 @@ limit_bottom = 480
 [node name="PauseMenu" parent="." unique_id=1849261509 instance=ExtResource("5_pause")]
 
 [node name="DebugOverlay" parent="." unique_id=1943017861 instance=ExtResource("6_debug")]
+
+[node name="HostGuard" parent="." unique_id=1525804536 instance=ExtResource("7_v08ud")]
+position = Vector2(996, 295)
+facing_left = false
+
+[node name="HostGuard2" parent="." unique_id=1146659120 instance=ExtResource("7_v08ud")]
+position = Vector2(841, 294)
+facing_left = false
 
 [editable path="Parasite"]

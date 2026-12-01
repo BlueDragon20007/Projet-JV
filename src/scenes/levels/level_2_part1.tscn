@@ -52,6 +52,12 @@ position = Vector2(1420, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1351168374]
 shape = SubResource("SegmentShape2D_wall")
 
+[node name="RightWall2" type="StaticBody2D" parent="." unique_id=1182205558]
+position = Vector2(1051, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall2" unique_id=1701460205]
+shape = SubResource("SegmentShape2D_wall")
+
 [node name="VentIn" parent="." unique_id=2088813978 instance=ExtResource("7_vent")]
 position = Vector2(752, 258)
 scale = Vector2(0.5, 0.5)
@@ -88,6 +94,9 @@ position = Vector2(921, 336)
 [node name="PauseMenu" parent="." unique_id=798637553 instance=ExtResource("9_pause")]
 
 [node name="DebugOverlay" parent="." unique_id=460051168 instance=ExtResource("10_debug")]
+
+[node name="HostCivilian" parent="." unique_id=1525804536 instance=ExtResource("4_civ")]
+position = Vector2(503, 308)
 
 [editable path="VentIn"]
 [editable path="VentIn/InteractableComponent"]

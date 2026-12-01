@@ -6,6 +6,8 @@ extends Node2D
 
 @onready var interactable_component: Node2D = $InteractableComponent
 
+signal interacted
+
 func _ready() -> void:
 	interactable_component.interact.connect(_on_interacted)
 	interactable_component.max_distance = max_distance
@@ -16,3 +18,4 @@ func _on_interacted(interactor) -> void:
 
 	if required_role == "" or interactor.current_host and interactor.current_host.role == required_role:
 		GameManager.change_scene(target_scene)
+		interacted.emit()

@@ -3,8 +3,24 @@ extends Node
 var fade_layer = null
 var fade_rect = null
 var is_changing = false
+var time := 0.0
+var game_started := false
 
 const FADE_TIME = 0.4
+
+const VICTORY_SCENE = "res://scenes/menus/victory_menu.tscn"
+const DEFEAT_SCENE = "res://scenes/menus/defeat_menu.tscn"
+
+const LEVEL_ORDER = [
+	"res://scenes/levels/level_1.tscn",
+	"res://scenes/levels/level_2_part1.tscn",
+	"res://scenes/levels/level_2_duct.tscn",
+	"res://scenes/levels/level_2_part2.tscn",
+	"res://scenes/levels/level_2_part3.tscn",
+	"res://scenes/levels/level_3.tscn",
+	"res://scenes/levels/button_minigame.tscn",
+	"res://scenes/levels/end_scene.tscn",
+]
 
 const MUSIC_BY_SCENE = {
 	"main": "res://audios/musics/MainMusic.mp3",
@@ -17,8 +33,23 @@ const MUSIC_BY_SCENE = {
 	"victory_menu": "res://audios/musics/MainMusic.mp3",
 }
 
+var save_file_path: String = "user://save/"
+var save_file_name: String = "leaderboard_save.tres"
+var leaderboard_data: LeaderboardData = LeaderboardData.new()
+
+var hud_scene = preload("res://scenes/ui/hud.tscn")
+var hud_instance = null
+
+func verify_save_directory(path: String) -> void:
+	var err := DirAccess.make_dir_recursive_absolute(path)
+	if err != OK:
+		push_error("Erreur lors de la création du répertoire de sauvegarde : " + str(err))
+
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	verify_save_directory(save_file_path)
+	load_leaderboard()
 	
 	fade_layer = CanvasLayer.new()
 	fade_layer.layer = 100
@@ -30,7 +61,47 @@ func _ready():
 	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fade_layer.add_child(fade_rect)
+	
+	hud_instance = hud_scene.instantiate()
+	add_child(hud_instance)
+	hud_instance.visible = false
+	
+func _process(delta: float) -> void:
+	if game_started:
+		time += delta
 
+func _input(event):
+	if is_changing or event.is_echo():
+		return
+	
+	var scene = get_tree().current_scene
+	if scene == null:
+		return
+	
+	var current_path = scene.scene_file_path
+	if current_path.begins_with("res://scenes/menus/"):
+		return
+	
+	if event.is_action_pressed("debug_victory"):
+		get_viewport().set_input_as_handled()
+		change_scene(VICTORY_SCENE)
+		hud_instance.visible = false
+	elif event.is_action_pressed("debug_defeat"):
+		get_viewport().set_input_as_handled()
+		change_scene(DEFEAT_SCENE)
+		hud_instance.visible = false
+	elif event.is_action_pressed("debug_next_level"):
+		var next_path = _get_next_level(current_path)
+		if next_path != "":
+			get_viewport().set_input_as_handled()
+			change_scene(next_path)
+
+func _get_next_level(path):
+	var index = LEVEL_ORDER.find(path)
+	if index != -1 and index + 1 < LEVEL_ORDER.size():
+		return LEVEL_ORDER[index + 1]
+	
+	return ""
 
 func change_scene(path):
 	if is_changing:
@@ -47,7 +118,7 @@ func change_scene(path):
 	await get_tree().process_frame
 	
 	var music = _music_for_scene(path)
-
+	
 	if music != "":
 		MusicManager.play_track(music)
 	
@@ -56,7 +127,44 @@ func change_scene(path):
 	await tween2.finished
 	
 	is_changing = false
+	
+func start_run():
+	time = 0
+	game_started = true
+	hud_instance.visible = true
+	
+func finish_run():
+	if not game_started:
+		return
+	game_started = false
+	record_completion_time(time)
+	hud_instance.visible = false
+	
+func load_leaderboard() -> void:
+	var full_path := save_file_path.path_join(save_file_name)
+	
+	if not ResourceLoader.exists(full_path):
+		return
+	
+	var loaded_res = ResourceLoader.load(full_path)
+	if loaded_res is LeaderboardData:
+		leaderboard_data = loaded_res.duplicate(true)
+	else:
+		push_error("Fichier corrompu ou type de ressource invalide.")
+		
+func save_leaderboard() -> void:
+	verify_save_directory(save_file_path)
+	
+	var full_path := save_file_path.path_join(save_file_name)
+	var err := ResourceSaver.save(leaderboard_data, full_path)
+	
+	if err != OK:
+		push_error("Erreur lors de la sauvegarde : " + str(err))
 
+func record_completion_time(completion_time: float) -> void:
+	var is_top_score := leaderboard_data.register_time(completion_time)
+	if is_top_score:
+		save_leaderboard()
 
 func _music_for_scene(path):
 	var scene_name = path.get_file().get_basename()

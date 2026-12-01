@@ -5,11 +5,7 @@ extends Node2D
 @onready var hand_position := hand.position
 
 var end_position := 110.0
-
 var max_shake := 0.6
-
-func _ready() -> void:
-	pass
 
 func _physics_process(delta: float) -> void:
 	apply_hand_shake()
@@ -18,6 +14,7 @@ func _physics_process(delta: float) -> void:
 	hand_position.y -= 0.1
 	if hand_position.y >= end_position:
 		GameManager.change_scene("res://scenes/levels/end_scene.tscn")
+		GameManager.finish_run()
 
 func apply_hand_shake():
 	hand.position = Vector2(hand_position.x + randf_range(-max_shake, max_shake), hand_position.y + randf_range(-max_shake, max_shake))
