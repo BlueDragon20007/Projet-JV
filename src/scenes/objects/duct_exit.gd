@@ -13,4 +13,4 @@ func _on_interacted(interactor) -> void:
 		return
 	if target_scene.is_empty():
 		return
-	get_tree().change_scene_to_file(target_scene)
+	GameManager.change_scene(target_scene)

@@ -1,19 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bglybfsrqiweq"]
 
-[ext_resource type="Script" path="res://scenes/objects/duct_exit.gd" id="1_exit"]
-[ext_resource type="Texture2D" path="res://assets/objects/vent_exit_grille.png" id="2_grille"]
+[ext_resource type="Script" uid="uid://cd260ca500ca" path="res://scenes/objects/duct_exit.gd" id="1_exit"]
+[ext_resource type="Texture2D" uid="uid://tbxlng0rvxqj" path="res://assets/objects/vent_exit_grille.png" id="2_grille"]
 [ext_resource type="PackedScene" uid="uid://cy5446qbvkfvf" path="res://scenes/components/interactable_component.tscn" id="3_int"]
 
-[node name="DuctExit" type="Node2D"]
+[node name="DuctExit" type="Node2D" unique_id=11839019]
 script = ExtResource("1_exit")
 
-[node name="GrateSprite" type="Sprite2D" parent="."]
+[node name="GrateSprite" type="Sprite2D" parent="." unique_id=306644516]
 texture = ExtResource("2_grille")
 
-[node name="InteractableComponent" parent="." instance=ExtResource("3_int")]
+[node name="InteractableComponent" parent="." unique_id=1759349880 instance=ExtResource("3_int")]
 max_distance = 65.0
 
-[node name="Sprite2D" parent="InteractableComponent" index="0"]
+[node name="Sprite2D" parent="InteractableComponent" index="0" unique_id=1549141649]
 position = Vector2(0, -34)
 
 [editable path="InteractableComponent"]

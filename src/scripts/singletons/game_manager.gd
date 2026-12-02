@@ -23,13 +23,13 @@ const LEVEL_ORDER = [
 
 const MUSIC_BY_SCENE = {
 	"main": "res://audios/musics/MainMusic.mp3",
-	"level_1": "res://audios/musics/MainMusic.mp3",
-	"level_2": "res://audios/musics/MainMusic.mp3",
+	"level_1": "res://audios/musics/level_1.mp3",
+	"level_2": "res://audios/musics/level_2.mp3",
 	"level_3": "res://audios/musics/president_room.mp3",
 	"button_minigame": "res://audios/musics/president_room.mp3",
 	"end_scene": "res://audios/musics/president_room.mp3",
 	"defeat_menu": "res://audios/musics/MainMusic.mp3",
-	"victory_menu": "res://audios/musics/MainMusic.mp3",
+	"victory_menu": "res://audios/musics/president_room.mp3",
 }
 
 var save_file_path: String = "user://save/"

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bt6togcdpeu0b" path="res://assets/objects/checkpoint_partition.png" id="7_ysd56"]
 [ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="9_pause"]
 [ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="10_debug"]
-[ext_resource type="Texture2D" path="res://assets/objects/anti_parasite_sign.png" id="11_sign"]
+[ext_resource type="Texture2D" uid="uid://bclx7jwuioob" path="res://assets/objects/anti_parasite_sign.png" id="11_sign"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
 
