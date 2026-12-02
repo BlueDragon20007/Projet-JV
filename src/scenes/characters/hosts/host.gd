@@ -15,7 +15,7 @@ extends CharacterBody2D
 @export var role: String = ""
 
 var speed = randf_range(25.0, 35.0)
-const POSSESSED_SPEED = 60.0
+const POSSESSED_SPEED = 600.0
 const JUMP_VELOCITY = -300.0
 
 const PANIC_DECAY = 15.0

@@ -76,4 +76,16 @@ position = Vector2(841, 294)
 [node name="HostCivilian" parent="." unique_id=1784321401 instance=ExtResource("8_civ")]
 position = Vector2(280, 308)
 
+[node name="HostGuard3" parent="." unique_id=747684072 instance=ExtResource("7_v08ud")]
+position = Vector2(742, 303)
+
+[node name="HostGuard4" parent="." unique_id=169392665 instance=ExtResource("7_v08ud")]
+position = Vector2(597, 297)
+
+[node name="HostGuard5" parent="." unique_id=1162203552 instance=ExtResource("7_v08ud")]
+position = Vector2(466, 299)
+
+[node name="HostCivilian2" parent="." unique_id=1867379469 instance=ExtResource("8_civ")]
+position = Vector2(674, 297)
+
 [editable path="Parasite"]

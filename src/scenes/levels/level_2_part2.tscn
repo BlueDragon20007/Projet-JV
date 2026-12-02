@@ -53,14 +53,14 @@ position = Vector2(1264, 0)
 shape = SubResource("SegmentShape2D_wall")
 
 [node name="Elevator" parent="." unique_id=1016273788 instance=ExtResource("6_elev")]
-position = Vector2(1105, 335)
+position = Vector2(1106, 335)
 target_scene = "res://scenes/levels/level_2_part3.tscn"
 
 [node name="HostCivilian1" parent="." unique_id=1977597270 instance=ExtResource("4_civ")]
 position = Vector2(150, 308)
 
 [node name="HostEngineer" parent="." unique_id=18302336 instance=ExtResource("5_eng")]
-position = Vector2(700, 308)
+position = Vector2(653, 308)
 
 [node name="HostGuard1" parent="." unique_id=1784321302 instance=ExtResource("11_guard")]
 position = Vector2(910, 308)
@@ -75,8 +75,32 @@ limit_top = 120
 limit_right = 1280
 limit_bottom = 480
 
+[node name="HostGuard" parent="." unique_id=1525804536 instance=ExtResource("11_guard")]
+position = Vector2(557, 303)
+
+[node name="HostCivilian" parent="." unique_id=2035668509 instance=ExtResource("4_civ")]
+position = Vector2(405, 309)
+
+[node name="HostCivilian2" parent="." unique_id=89734616 instance=ExtResource("4_civ")]
+position = Vector2(790, 305)
+
+[node name="HostCivilian3" parent="." unique_id=1156306608 instance=ExtResource("4_civ")]
+position = Vector2(484, 309)
+
+[node name="HostCivilian4" parent="." unique_id=1307041037 instance=ExtResource("4_civ")]
+position = Vector2(289, 304)
+
+[node name="HostCivilian5" parent="." unique_id=2126760904 instance=ExtResource("4_civ")]
+position = Vector2(728, 309)
+
 [node name="PauseMenu" parent="." unique_id=949471638 instance=ExtResource("8_pause")]
 
 [node name="DebugOverlay" parent="." unique_id=1507655029 instance=ExtResource("9_debug")]
+
+[node name="HostCivilian6" parent="." unique_id=747629579 instance=ExtResource("4_civ")]
+position = Vector2(1172, 303)
+
+[node name="HostCivilian7" parent="." unique_id=1354329108 instance=ExtResource("4_civ")]
+position = Vector2(1036, 295)
 
 [editable path="Parasite"]

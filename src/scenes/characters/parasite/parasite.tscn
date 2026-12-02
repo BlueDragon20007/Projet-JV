@@ -137,7 +137,7 @@ _data = {
 &"run": SubResource("Animation_783am")
 }
 
-[node name="Parasite" type="CharacterBody2D" unique_id=1342676814]
+[node name="Parasite" type="CharacterBody2D" unique_id=1342676814 groups=["parasite"]]
 collision_layer = 2
 script = ExtResource("1_ywyf0")
 

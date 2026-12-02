@@ -46,7 +46,7 @@ func _on_ranked_pressed():
 	
 	for i in range(5):
 		if times[i] >= 9999.0:
-			time_labels[i].text = "%d - -- s" % [i + 1]
+			time_labels[i].text = "%d - --" % [i + 1]
 		else:
 				time_labels[i].text = "%d - %.2f s" % [i + 1, times[i]]
 	leaderboard_panel.visible = true

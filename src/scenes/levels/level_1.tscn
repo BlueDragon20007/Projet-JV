@@ -1127,7 +1127,6 @@ shape = SubResource("SegmentShape2D_46w7f")
 
 [node name="HostGuard" parent="." unique_id=1525804536 instance=ExtResource("7_excbq")]
 position = Vector2(997, 325)
-facing_left = false
 
 [node name="HostGuard2" parent="." unique_id=524689542 instance=ExtResource("7_excbq")]
 position = Vector2(1826, 327)
@@ -1148,29 +1147,25 @@ scale = Vector2(9.21875, 0.2890625)
 texture = ExtResource("12_bahl2")
 
 [node name="Parasite" parent="." unique_id=1342676814 instance=ExtResource("13_np2pn")]
-position = Vector2(342, 331)
+position = Vector2(31, 340)
 
 [node name="HostCivilian" parent="." unique_id=1123364225 instance=ExtResource("14_v6ha0")]
-position = Vector2(193, 307)
+position = Vector2(193, 322)
 role = ""
 
 [node name="HostCivilian2" parent="." unique_id=683752390 instance=ExtResource("14_v6ha0")]
-position = Vector2(127, 312)
+position = Vector2(140, 327)
 role = ""
 
 [node name="HostCivilian3" parent="." unique_id=1431751273 instance=ExtResource("14_v6ha0")]
-position = Vector2(228, 307)
+position = Vector2(264, 326)
 role = ""
 
-[node name="PauseMenu" parent="." unique_id=347215819 instance=ExtResource("15_gmpev")]
-
 [node name="HostMuscular" parent="." unique_id=428853510 instance=ExtResource("16_mkypq")]
-position = Vector2(160, 307)
-
-[node name="DebugOverlay" parent="." unique_id=142661693 instance=ExtResource("17_ndtll")]
+position = Vector2(308, 326)
 
 [node name="HostCivilian4" parent="." unique_id=1102912574 instance=ExtResource("14_v6ha0")]
-position = Vector2(271, 314)
+position = Vector2(355, 326)
 
 [node name="HostCivilian5" parent="." unique_id=1784321101 instance=ExtResource("14_v6ha0")]
 position = Vector2(690, 325)
@@ -1184,5 +1179,33 @@ facing_left = true
 
 [node name="HostCivilian7" parent="." unique_id=1784321104 instance=ExtResource("14_v6ha0")]
 position = Vector2(1540, 325)
+
+[node name="HostGuard4" parent="." unique_id=1300844101 instance=ExtResource("7_excbq")]
+position = Vector2(1200, 325)
+
+[node name="HostCivilian8" parent="." unique_id=411239022 instance=ExtResource("14_v6ha0")]
+position = Vector2(834, 325)
+
+[node name="HostCivilian9" parent="." unique_id=1733906862 instance=ExtResource("14_v6ha0")]
+position = Vector2(1307, 328)
+
+[node name="HostCivilian10" parent="." unique_id=679956644 instance=ExtResource("14_v6ha0")]
+position = Vector2(1080, 326)
+
+[node name="HostCivilian11" parent="." unique_id=14589891 instance=ExtResource("14_v6ha0")]
+position = Vector2(919, 325)
+
+[node name="PauseMenu" parent="." unique_id=347215819 instance=ExtResource("15_gmpev")]
+
+[node name="DebugOverlay" parent="." unique_id=142661693 instance=ExtResource("17_ndtll")]
+
+[node name="HostCivilian12" parent="." unique_id=148373820 instance=ExtResource("14_v6ha0")]
+position = Vector2(757, 330)
+
+[node name="HostCivilian13" parent="." unique_id=1535081660 instance=ExtResource("14_v6ha0")]
+position = Vector2(879, 327)
+
+[node name="HostCivilian14" parent="." unique_id=1679063905 instance=ExtResource("14_v6ha0")]
+position = Vector2(1256, 325)
 
 [editable path="WhiteHouse/ChangeSceneInteractable"]

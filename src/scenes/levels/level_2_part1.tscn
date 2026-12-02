@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bt6togcdpeu0b" path="res://assets/objects/checkpoint_partition.png" id="7_ysd56"]
 [ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="9_pause"]
 [ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="10_debug"]
+[ext_resource type="Texture2D" path="res://assets/objects/anti_parasite_sign.png" id="11_sign"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
 
@@ -69,9 +70,16 @@ position = Vector2(752, 258)
 scale = Vector2(0.5, 0.5)
 target_scene = "res://scenes/levels/level_2_duct.tscn"
 
-[node name="Sprite2D" parent="VentIn/InteractableComponent" parent_id_path=PackedInt32Array(2088813978, 870092940) index="0" unique_id=1549141649]
+[node name="InteractableComponent" parent="VentIn" index="1" unique_id=870092940]
+max_distance = 80.0
+
+[node name="Sprite2D" parent="VentIn/InteractableComponent" index="0" unique_id=1549141649]
 position = Vector2(0, -30)
 scale = Vector2(2, 2)
+
+[node name="AntiParasiteSign" type="Sprite2D" parent="." unique_id=1784321290]
+position = Vector2(846, 296)
+texture = ExtResource("11_sign")
 
 [node name="ScannerFrame" type="Sprite2D" parent="." unique_id=283959633]
 position = Vector2(962, 170)
@@ -106,6 +114,9 @@ position = Vector2(503, 308)
 
 [node name="HostGuard2" parent="." unique_id=1784321202 instance=ExtResource("5_guard")]
 position = Vector2(835, 308)
+
+[node name="HostCivilian2" parent="." unique_id=383879580 instance=ExtResource("4_civ")]
+position = Vector2(646, 308)
 
 [editable path="VentIn"]
 [editable path="VentIn/InteractableComponent"]

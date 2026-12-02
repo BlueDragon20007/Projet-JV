@@ -2,6 +2,91 @@
 
 [ext_resource type="Script" uid="uid://cea1852a8b4a" path="res://scenes/objects/broken_elevator.gd" id="1_elev"]
 [ext_resource type="PackedScene" uid="uid://cy5446qbvkfvf" path="res://scenes/components/interactable_component.tscn" id="2_int"]
+[ext_resource type="Shader" uid="uid://ccibe2i1u4smo" path="res://shaders/electricity.gdshader" id="3_elec"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ctp1j"]
+shader = ExtResource("3_elec")
+shader_parameter/outer_color = Color(0.18, 0.65, 1, 1)
+shader_parameter/core_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/bolt_count = 5
+shader_parameter/max_radius = 0.44
+shader_parameter/bolt_thickness = 0.004
+shader_parameter/jitter_amount = 0.11
+shader_parameter/detail_scale = 6.5
+shader_parameter/crackle_speed = 4.5
+shader_parameter/burst_speed = 2.6
+shader_parameter/core_size = 0.045
+shader_parameter/brightness = 1.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xds6"]
+shader = ExtResource("3_elec")
+shader_parameter/outer_color = Color(0.18, 0.65, 1, 1)
+shader_parameter/core_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/bolt_count = 6
+shader_parameter/max_radius = 0.44
+shader_parameter/bolt_thickness = 0.0045
+shader_parameter/jitter_amount = 0.12
+shader_parameter/detail_scale = 7.0
+shader_parameter/crackle_speed = 5.2
+shader_parameter/burst_speed = 3.1
+shader_parameter/core_size = 0.05
+shader_parameter/brightness = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uhqwh"]
+shader = ExtResource("3_elec")
+shader_parameter/outer_color = Color(0.18, 0.65, 1, 1)
+shader_parameter/core_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/bolt_count = 5
+shader_parameter/max_radius = 0.44
+shader_parameter/bolt_thickness = 0.004
+shader_parameter/jitter_amount = 0.11
+shader_parameter/detail_scale = 6.2
+shader_parameter/crackle_speed = 4.1
+shader_parameter/burst_speed = 2.2
+shader_parameter/core_size = 0.045
+shader_parameter/brightness = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5030d"]
+shader = ExtResource("3_elec")
+shader_parameter/outer_color = Color(0.18, 0.65, 1, 1)
+shader_parameter/core_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/bolt_count = 6
+shader_parameter/max_radius = 0.44
+shader_parameter/bolt_thickness = 0.0050000002375
+shader_parameter/jitter_amount = 0.11
+shader_parameter/detail_scale = 6.5
+shader_parameter/crackle_speed = 4.5
+shader_parameter/burst_speed = 2.6
+shader_parameter/core_size = 0.06500000238898
+shader_parameter/brightness = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7lqmi"]
+shader = ExtResource("3_elec")
+shader_parameter/outer_color = Color(0.18, 0.65, 1, 1)
+shader_parameter/core_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/bolt_count = 6
+shader_parameter/max_radius = 0.44
+shader_parameter/bolt_thickness = 0.004
+shader_parameter/jitter_amount = 0.11
+shader_parameter/detail_scale = 6.5
+shader_parameter/crackle_speed = 4.5
+shader_parameter/burst_speed = 2.6
+shader_parameter/core_size = 0.10400000424148
+shader_parameter/brightness = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0im7"]
+shader = ExtResource("3_elec")
+shader_parameter/outer_color = Color(0.18, 0.65, 1, 1)
+shader_parameter/core_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/bolt_count = 6
+shader_parameter/max_radius = 0.44
+shader_parameter/bolt_thickness = 0.004
+shader_parameter/jitter_amount = 0.11
+shader_parameter/detail_scale = 6.5
+shader_parameter/crackle_speed = 4.5
+shader_parameter/burst_speed = 2.6
+shader_parameter/core_size = 0.045
+shader_parameter/brightness = 1.8
 
 [node name="BrokenElevator" type="Node2D" unique_id=1263334441]
 script = ExtResource("1_elev")
@@ -27,5 +112,55 @@ max_distance = 75.0
 
 [node name="Sprite2D" parent="InteractableComponent" index="0" unique_id=1549141649]
 position = Vector2(0, -140)
+
+[node name="Sparks" type="Node2D" parent="." unique_id=78874271]
+
+[node name="Spark1" type="ColorRect" parent="Sparks" unique_id=1138264374]
+material = SubResource("ShaderMaterial_ctp1j")
+offset_left = -66.0
+offset_top = -97.0
+offset_right = -18.0
+offset_bottom = -49.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Spark2" type="ColorRect" parent="Sparks" unique_id=1385164747]
+material = SubResource("ShaderMaterial_4xds6")
+offset_left = -25.0
+offset_top = -82.0
+offset_right = 27.0
+offset_bottom = -30.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Spark3" type="ColorRect" parent="Sparks" unique_id=2041616237]
+material = SubResource("ShaderMaterial_uhqwh")
+offset_left = 19.0
+offset_top = -115.0
+offset_right = 67.0
+offset_bottom = -67.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Spark4" type="ColorRect" parent="Sparks" unique_id=2102139794]
+material = SubResource("ShaderMaterial_5030d")
+offset_left = 24.0
+offset_top = -198.0
+offset_right = 64.0
+offset_bottom = -158.0
+
+[node name="Spark5" type="ColorRect" parent="Sparks" unique_id=1476047365]
+material = SubResource("ShaderMaterial_7lqmi")
+offset_left = -62.0
+offset_top = -165.0
+offset_right = -22.0
+offset_bottom = -125.0
+
+[node name="Spark6" type="ColorRect" parent="Sparks" unique_id=2041273304]
+material = SubResource("ShaderMaterial_m0im7")
+offset_left = -18.0
+offset_top = -128.0
+offset_right = 22.0
+offset_bottom = -88.0
 
 [editable path="InteractableComponent"]
