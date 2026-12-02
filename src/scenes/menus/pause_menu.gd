@@ -31,9 +31,8 @@ func resume() -> void:
 
 func _on_main_menu_pressed() -> void:
 	GameManager.close_options()
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")
-
+	GameManager.change_scene("res://scenes/menus/main_menu.tscn")
+	
 func _on_options_pressed():
 	if not GameManager.options_menu.closed.is_connected(_on_options_closed):
 		GameManager.options_menu.closed.connect(_on_options_closed, CONNECT_ONE_SHOT)

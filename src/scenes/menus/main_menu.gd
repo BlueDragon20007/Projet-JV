@@ -6,12 +6,17 @@ extends Control
 @onready var options_button: Button = %OptionsButton
 @onready var rank_button: Button = %RankButton
 @onready var quit_button: Button = %QuitButton
+@onready var leaderboard_close_button: Button = %LeaderboardCloseButton
+@onready var leaderboard_panel: PanelContainer = $CenterContainer/LeaderboardPanel
+@onready var time_labels: Array[Label] = [%Time1, %Time2, %Time3, %Time4, %Time5]
+@onready var dim: ColorRect = $Dim
 
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
 	instructions_button.pressed.connect(_on_instructions_pressed)
 	options_button.pressed.connect(_on_options_pressed)
 	rank_button.pressed.connect(_on_ranked_pressed)
+	leaderboard_close_button.pressed.connect(_on_leaderboard_closed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	start_button.grab_focus()
 
@@ -30,7 +35,15 @@ func _on_options_closed() -> void:
 	options_button.grab_focus()
 
 func _on_ranked_pressed():
-	pass
+	dim.visible = true
+	var times = GameManager.leaderboard_data.best_times
+	for i in range(5):
+		time_labels[i].text = "%d - %.2f s" % [i + 1, times[i]]
+	leaderboard_panel.visible = true
+	
+func _on_leaderboard_closed():
+	dim.visible = false
+	leaderboard_panel.visible = false
 
 func _on_quit_pressed():
 	exit()

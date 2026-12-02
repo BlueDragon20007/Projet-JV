@@ -79,7 +79,7 @@ func _ready():
 	options_menu.visible = false
 	
 func _process(delta: float) -> void:
-	if game_started:
+	if game_started and not get_tree().paused:
 		time += delta
 
 func _input(event):
@@ -147,6 +147,10 @@ func change_scene(path):
 	get_tree().paused = false
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
+	
+	if path.begins_with("res://scenes/menus"):
+		game_started = false
+		hud_instance.visible = false
 	
 	var music = _music_for_scene(path)
 	

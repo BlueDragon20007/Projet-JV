@@ -5,6 +5,22 @@
 [ext_resource type="StyleBox" uid="uid://bn4u4wythumje" path="res://assets/ui/normal_button.tres" id="3_imvie"]
 [ext_resource type="FontFile" uid="uid://djryijyewc5e6" path="res://assets/fonts/alagard.ttf" id="4_6bivr"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6bivr"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.09019608, 0.039215688, 0.14117648, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5940502, 0.00027569293, 0.59949815, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="MainMenu" type="Control" unique_id=765374334]
 layout_mode = 3
 anchors_preset = 15
@@ -23,6 +39,28 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_2o76q")
 expand_mode = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1316570931]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 42.0
+offset_bottom = 77.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("4_6bivr")
+bbcode_enabled = true
+text = "[center][font_size=35][outline_size=12][outline_color=#08080c][color=#f4a3f8]OPERATION [/color][wave amp=15.0 freq=2.0 connected=1][color=#e2e8f0]MIND[/color][/wave][shake rate=15.0 level=12 connected=0][color=#e11d48]FLEA[/color][/shake][/outline_color][/outline_size][/font_size][/center]"
+
+[node name="Dim" type="ColorRect" parent="." unique_id=429317953]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18, 0.04, 0.16, 0.68)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=724610632]
 layout_mode = 1
@@ -63,14 +101,40 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Quitter"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1316570931]
-clip_contents = false
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 42.0
-offset_bottom = 77.0
-grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("4_6bivr")
-bbcode_enabled = true
-text = "[center][font_size=35][outline_size=12][outline_color=#08080c][color=#f4a3f8]OPERATION [/color][wave amp=15.0 freq=2.0 connected=1][color=#e2e8f0]MIND[/color][/wave][shake rate=15.0 level=12 connected=0][color=#e11d48]FLEA[/color][/shake][/outline_color][/outline_size][/font_size][/center]"
+[node name="LeaderboardPanel" type="PanelContainer" parent="CenterContainer" unique_id=705292100]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6bivr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/LeaderboardPanel" unique_id=831028931]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/LeaderboardPanel/VBoxContainer" unique_id=852952619]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_6bivr")
+text = "Classement"
+
+[node name="Time1" type="Label" parent="CenterContainer/LeaderboardPanel/VBoxContainer" unique_id=1733822759]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Time2" type="Label" parent="CenterContainer/LeaderboardPanel/VBoxContainer" unique_id=1545363871]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Time3" type="Label" parent="CenterContainer/LeaderboardPanel/VBoxContainer" unique_id=1614145320]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Time4" type="Label" parent="CenterContainer/LeaderboardPanel/VBoxContainer" unique_id=1156684531]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Time5" type="Label" parent="CenterContainer/LeaderboardPanel/VBoxContainer" unique_id=741822516]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LeaderboardCloseButton" type="Button" parent="CenterContainer/LeaderboardPanel/VBoxContainer" unique_id=564752333]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fermer"

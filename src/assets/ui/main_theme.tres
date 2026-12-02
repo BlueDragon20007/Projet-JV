@@ -3,6 +3,7 @@
 [ext_resource type="StyleBox" uid="uid://bn4u4wythumje" path="res://assets/ui/normal_button.tres" id="1_cstew"]
 [ext_resource type="StyleBox" uid="uid://b2eyk1714jfd2" path="res://assets/ui/hover_button.tres" id="1_mdnfb"]
 [ext_resource type="StyleBox" uid="uid://dq012336teiqv" path="res://assets/ui/pressed_button.tres" id="3_gx6pb"]
+[ext_resource type="FontFile" uid="uid://djryijyewc5e6" path="res://assets/fonts/alagard.ttf" id="4_r315b"]
 
 [sub_resource type="Gradient" id="Gradient_checkbox_checked"]
 offsets = PackedFloat32Array(0, 0.42, 0.48, 0.68, 0.74, 1)
@@ -137,6 +138,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [resource]
+default_font = ExtResource("4_r315b")
 Button/colors/font_color = Color(0.95, 0.94, 0.98, 1)
 Button/colors/font_focus_color = Color(1, 0.88, 1, 1)
 Button/colors/font_hover_color = Color(1, 0.88, 1, 1)

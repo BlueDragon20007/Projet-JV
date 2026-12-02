@@ -12,8 +12,9 @@ func _ready() -> void:
 
 	if initial_state :
 		await owner.ready
-		initial_state.enter()
-		current_state = initial_state
+		if current_state == null:
+			initial_state.enter()
+			current_state = initial_state
 
 func _process(delta: float) -> void:
 	if current_state:
