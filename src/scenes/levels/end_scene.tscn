@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bhnxn6egjq6g"]
 
 [ext_resource type="VideoStream" uid="uid://0f2t7lbs8ptd" path="res://assets/videos/world_missiles.ogv" id="1_3ihtr"]
+[ext_resource type="Script" uid="uid://c1xeyvacqk7kb" path="res://scenes/levels/end_scene.gd" id="1_d007p"]
 
 [node name="EndScene" type="Control" unique_id=1695358681]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_d007p")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=485805358]
 layout_mode = 1

@@ -19,7 +19,6 @@ const LEVEL_ORDER = [
 	"res://scenes/levels/level_2_part3.tscn",
 	"res://scenes/levels/level_3.tscn",
 	"res://scenes/levels/button_minigame.tscn",
-	"res://scenes/levels/end_scene.tscn",
 ]
 
 const MUSIC_BY_SCENE = {
@@ -39,6 +38,10 @@ var leaderboard_data: LeaderboardData = LeaderboardData.new()
 
 var hud_scene = preload("res://scenes/ui/hud.tscn")
 var hud_instance = null
+
+var options_scene = preload("res://scenes/menus/options_menu.tscn")
+var options_layer = null
+var options_menu = null
 
 func verify_save_directory(path: String) -> void:
 	var err := DirAccess.make_dir_recursive_absolute(path)
@@ -65,6 +68,15 @@ func _ready():
 	hud_instance = hud_scene.instantiate()
 	add_child(hud_instance)
 	hud_instance.visible = false
+	
+	options_layer = CanvasLayer.new()
+	options_layer.layer = 90
+	options_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(options_layer)
+
+	options_menu = options_scene.instantiate()
+	options_layer.add_child(options_menu)
+	options_menu.visible = false
 	
 func _process(delta: float) -> void:
 	if game_started:
@@ -95,6 +107,11 @@ func _input(event):
 		if next_path != "":
 			get_viewport().set_input_as_handled()
 			change_scene(next_path)
+			
+	if event.is_action_pressed("mute"):
+		get_viewport().set_input_as_handled()
+		var master_bus = AudioServer.get_bus_index("Master")
+		AudioServer.set_bus_mute(master_bus, not AudioServer.is_bus_mute(master_bus))
 
 func _get_next_level(path):
 	var index = LEVEL_ORDER.find(path)
@@ -103,11 +120,25 @@ func _get_next_level(path):
 	
 	return ""
 
+func open_options() -> void:
+	if is_changing:
+		return
+	options_menu.open()
+
+func close_options() -> void:
+	if options_menu and options_menu.visible:
+		options_menu.close()
+
+func is_options_open() -> bool:
+	return options_menu != null and options_menu.visible
+
 func change_scene(path):
 	if is_changing:
 		return
 	
 	is_changing = true
+	if options_menu:
+		options_menu.hide()
 	
 	var tween = create_tween()
 	tween.tween_property(fade_rect, "color:a", 1.0, FADE_TIME)

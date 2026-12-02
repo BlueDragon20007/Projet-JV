@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://gbtuwdkk5m1t"]
 
 [ext_resource type="Script" uid="uid://c7iftno7k3o50" path="res://scenes/menus/options_menu.gd" id="1_bp0ux"]
+[ext_resource type="FontFile" uid="uid://djryijyewc5e6" path="res://assets/fonts/alagard.ttf" id="2_font"]
 
 [node name="OptionsMenu" type="Control" unique_id=1822712464]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,49 +13,96 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bp0ux")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1814194744]
+[node name="Dim" type="ColorRect" parent="." unique_id=1498123401]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -86.0
-offset_top = -60.0
-offset_right = 86.0
-offset_bottom = 60.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18, 0.04, 0.16, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1498123402]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=54224524]
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1814194744]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="Title" type="Label" parent="PanelContainer/VBoxContainer" unique_id=310556122]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=54224524]
 layout_mode = 2
-text = "Configuration"
+theme_override_constants/separation = 14
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1342870449]
+[node name="Title" type="RichTextLabel" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=310556122]
+clip_contents = false
 layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_font")
+bbcode_enabled = true
+text = "[center][font_size=26][outline_size=10][outline_color=#08080c][color=#f4a3f8]OPTIONS[/color][/outline_color][/outline_size][/font_size][/center]"
+fit_content = true
+scroll_active = false
 
-[node name="VolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1737837480]
+[node name="AudioVBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1498123404]
 layout_mode = 2
-text = "Volume :"
+theme_override_constants/separation = 10
 
-[node name="VolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=961170810]
+[node name="AudioTitle" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/AudioVBox" unique_id=1498123405]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.639, 0.973, 1)
+theme_override_font_sizes/font_size = 15
+text = "Audio"
+
+[node name="AudioGrid" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer/AudioVBox" unique_id=1342870449]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/AudioVBox/AudioGrid" unique_id=1737837480]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Musique :"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="CenterContainer/PanelContainer/VBoxContainer/AudioVBox/AudioGrid" unique_id=961170810]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(150, 20)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.05
 value = 1.0
-tick_count = 1
 
-[node name="FullscreenCheck" type="CheckBox" parent="PanelContainer/VBoxContainer" unique_id=102530155]
+[node name="SfxLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/AudioVBox/AudioGrid" unique_id=1498123408]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Effets sonores :"
+
+[node name="SfxVolumeSlider" type="HSlider" parent="CenterContainer/PanelContainer/VBoxContainer/AudioVBox/AudioGrid" unique_id=1498123409]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MuteCheckBox" type="CheckBox" parent="CenterContainer/PanelContainer/VBoxContainer/AudioVBox" unique_id=1498123411]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Plein écran"
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 13
+text = "Sourdine"
 
-[node name="BackButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=2123929213]
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2123929213]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Retour"

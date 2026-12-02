@@ -3,31 +3,35 @@ extends Control
 
 signal closed
 
-@onready var volume_slider : HSlider = %VolumeSlider
-@onready var fullscreen_check : CheckBox = %FullscreenCheck
-@onready var back_button : Button = %BackButton
+@onready var music_volume_slider: HSlider = %MusicVolumeSlider
+@onready var sfx_volume_slider: HSlider = %SfxVolumeSlider
+@onready var mute_checkbox: CheckBox = %MuteCheckBox
+@onready var back_button: Button = %BackButton
 
-var music_bus : int = AudioServer.get_bus_index("Music")
+var music_bus: int = AudioServer.get_bus_index("Music")
+var sfx_bus: int = AudioServer.get_bus_index("SFX")
+var master_bus: int = AudioServer.get_bus_index("Master")
 
 func _ready() -> void:
 	hide()
-	
-	volume_slider.value_changed.connect(_on_volume_changed)
-	fullscreen_check.toggled.connect(_on_fullscreen_toggled)
+	music_volume_slider.value_changed.connect(_on_music_volume_changed)
+	sfx_volume_slider.value_changed.connect(_on_sfx_volume_changed)
+	mute_checkbox.toggled.connect(_on_mute_toggled)
 	back_button.pressed.connect(_on_back_pressed)
 
 func open() -> void:
 	show()
-	volume_slider.grab_focus()
+	music_volume_slider.grab_focus()
+	mute_checkbox.set_pressed_no_signal(AudioServer.is_bus_mute(master_bus))
 
-func _on_volume_changed(value : float) -> void:
+func _on_music_volume_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(music_bus, linear_to_db(value))
 
-func _on_fullscreen_toggled(enabled : bool) -> void:
-	if enabled:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+func _on_sfx_volume_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(value))
+
+func _on_mute_toggled(toggled_on: bool) -> void:
+	AudioServer.set_bus_mute(master_bus, toggled_on)
 
 func _on_back_pressed() -> void:
 	hide()

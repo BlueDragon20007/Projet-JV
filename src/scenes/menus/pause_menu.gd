@@ -4,14 +4,12 @@ extends CanvasLayer
 @onready var resume_button : Button = %ResumeButton
 @onready var options_button : Button = %OptionsButton
 @onready var main_menu_button : Button = %MainMenuButton
-@onready var options_menu : OptionsMenu = $OptionsMenu
 
 func _ready() -> void:
 	hide()
 	resume_button.pressed.connect(resume)
-	options_button.pressed.connect(options_menu.open)
+	options_button.pressed.connect(_on_options_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
-	options_menu.closed.connect(options_button.grab_focus)
 
 func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -27,10 +25,20 @@ func pause() -> void:
 	resume_button.grab_focus()
 
 func resume() -> void:
+	GameManager.close_options()
 	get_tree().paused = false
-	options_menu.hide()
 	hide()
 
 func _on_main_menu_pressed() -> void:
+	GameManager.close_options()
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")
+
+func _on_options_pressed():
+	if not GameManager.options_menu.closed.is_connected(_on_options_closed):
+		GameManager.options_menu.closed.connect(_on_options_closed, CONNECT_ONE_SHOT)
+	GameManager.open_options()
+
+func _on_options_closed() -> void:
+	if visible:
+		options_button.grab_focus()

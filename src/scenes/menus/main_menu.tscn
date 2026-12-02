@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://csnk2jch42yb5" path="res://scenes/menus/main_menu.gd" id="1_ovrgc"]
 [ext_resource type="Texture2D" uid="uid://cai8ffk8rqbf1" path="res://assets/backgrounds/menu.png" id="2_2o76q"]
-[ext_resource type="PackedScene" uid="uid://gbtuwdkk5m1t" path="res://scenes/menus/options_menu.tscn" id="3_2o76q"]
 [ext_resource type="StyleBox" uid="uid://bn4u4wythumje" path="res://assets/ui/normal_button.tres" id="3_imvie"]
 [ext_resource type="FontFile" uid="uid://djryijyewc5e6" path="res://assets/fonts/alagard.ttf" id="4_6bivr"]
 
@@ -27,14 +26,16 @@ expand_mode = 3
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=724610632]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 43.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=230397342]
 layout_mode = 2
+theme_override_constants/separation = 4
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1218057821]
 unique_name_in_owner = true
@@ -52,20 +53,15 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Options"
 
+[node name="RankButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=895953507]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Classement"
+
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2144386892]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quitter"
-
-[node name="OptionsMenu" parent="." unique_id=1822712464 instance=ExtResource("3_2o76q")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1316570931]
 clip_contents = false

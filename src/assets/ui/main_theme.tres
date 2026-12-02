@@ -4,8 +4,165 @@
 [ext_resource type="StyleBox" uid="uid://b2eyk1714jfd2" path="res://assets/ui/hover_button.tres" id="1_mdnfb"]
 [ext_resource type="StyleBox" uid="uid://dq012336teiqv" path="res://assets/ui/pressed_button.tres" id="3_gx6pb"]
 
+[sub_resource type="Gradient" id="Gradient_checkbox_checked"]
+offsets = PackedFloat32Array(0, 0.42, 0.48, 0.68, 0.74, 1)
+colors = PackedColorArray(1, 0.88, 0.55, 1, 1, 0.88, 0.55, 1, 0.2, 0.06, 0.25, 1, 0.2, 0.06, 0.25, 1, 0.957, 0.52, 0.973, 1, 0.957, 0.52, 0.973, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_checkbox_checked"]
+gradient = SubResource("Gradient_checkbox_checked")
+width = 14
+height = 14
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_checkbox_unchecked"]
+offsets = PackedFloat32Array(0, 0.68, 0.74, 1)
+colors = PackedColorArray(0.2, 0.06, 0.25, 1, 0.2, 0.06, 0.25, 1, 0.5940502, 0.00027569293, 0.59949815, 1, 0.5940502, 0.00027569293, 0.59949815, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_checkbox_unchecked"]
+gradient = SubResource("Gradient_checkbox_unchecked")
+width = 14
+height = 14
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_checkbox_focus"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.594, 0, 0.599, 0.16)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.957, 0.639, 0.973, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_checkbox_hover"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.594, 0, 0.599, 0.2)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_checkbox"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_separator"]
+color = Color(0.5940502, 0.00027569293, 0.59949815, 0.6)
+
+[sub_resource type="Gradient" id="Gradient_grabber"]
+offsets = PackedFloat32Array(0, 0.55, 0.62, 0.86, 0.94, 1)
+colors = PackedColorArray(0.957, 0.639, 0.973, 1, 0.957, 0.639, 0.973, 1, 0.5940502, 0.00027569293, 0.59949815, 1, 0.5940502, 0.00027569293, 0.59949815, 1, 0.594, 0, 0.599, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grabber"]
+gradient = SubResource("Gradient_grabber")
+width = 14
+height = 14
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_grabber_highlight"]
+offsets = PackedFloat32Array(0, 0.58, 0.65, 0.9, 0.96, 1)
+colors = PackedColorArray(1, 0.88, 0.55, 1, 1, 0.88, 0.55, 1, 0.99999994, 0.44207585, 0.99857146, 1, 0.99999994, 0.44207585, 0.99857146, 1, 1, 0.442, 0.999, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grabber_highlight"]
+gradient = SubResource("Gradient_grabber_highlight")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5940502, 0.00027569293, 0.59949815, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill_highlight"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.957, 0.52, 0.973, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2, 0.06, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5940502, 0.00027569293, 0.59949815, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.09, 0.04, 0.14, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5940502, 0.00027569293, 0.59949815, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [resource]
+Button/colors/font_color = Color(0.95, 0.94, 0.98, 1)
+Button/colors/font_focus_color = Color(1, 0.88, 1, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 1, 1)
+Button/colors/font_pressed_color = Color(0.9, 0.8, 0.95, 1)
 Button/styles/focus = ExtResource("1_mdnfb")
 Button/styles/hover = ExtResource("1_mdnfb")
 Button/styles/normal = ExtResource("1_cstew")
 Button/styles/pressed = ExtResource("3_gx6pb")
+CheckBox/colors/font_color = Color(0.93, 0.94, 0.97, 1)
+CheckBox/colors/font_focus_color = Color(1, 0.88, 1, 1)
+CheckBox/colors/font_hover_color = Color(1, 0.88, 1, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 0.88, 0.55, 1)
+CheckBox/colors/font_pressed_color = Color(1, 0.88, 0.55, 1)
+CheckBox/constants/h_separation = 8
+CheckBox/icons/checked = SubResource("GradientTexture2D_checkbox_checked")
+CheckBox/icons/unchecked = SubResource("GradientTexture2D_checkbox_unchecked")
+CheckBox/styles/focus = SubResource("StyleBoxFlat_checkbox_focus")
+CheckBox/styles/hover = SubResource("StyleBoxFlat_checkbox_hover")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxFlat_checkbox_hover")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_checkbox")
+CheckBox/styles/pressed = SubResource("StyleBoxFlat_checkbox_hover")
+HSeparator/styles/separator = SubResource("StyleBoxLine_separator")
+HSlider/icons/grabber = SubResource("GradientTexture2D_grabber")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_grabber_highlight")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill_highlight")
+HSlider/styles/slider = SubResource("StyleBoxFlat_slider_bg")
+Label/colors/font_color = Color(0.93, 0.94, 0.97, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")

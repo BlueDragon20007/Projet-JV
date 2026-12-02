@@ -218,5 +218,6 @@ script = ExtResource("10_u42fc")
 
 [node name="ScreamPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1918078540]
 stream = ExtResource("2_yrg4h")
+bus = &"SFX"
 
 [editable path="InteractableComponent"]

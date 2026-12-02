@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://byhja65extxgh"]
 
 [ext_resource type="Script" uid="uid://dadhxxi1etc37" path="res://scenes/menus/pause_menu.gd" id="1_fwndu"]
-[ext_resource type="PackedScene" uid="uid://gbtuwdkk5m1t" path="res://scenes/menus/options_menu.tscn" id="2_7unhi"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=347215819]
 process_mode = 3
@@ -56,6 +55,3 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Menu"
 
-[node name="OptionsMenu" parent="." unique_id=1822712464 instance=ExtResource("2_7unhi")]
-unique_name_in_owner = true
-visible = false

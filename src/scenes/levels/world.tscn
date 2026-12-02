@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cs28pf4yfihp1"]
+[gd_scene format=3 uid="uid://bu1p222wbbwfh"]
 
 [ext_resource type="Texture2D" uid="uid://faeg5ps1i226" path="res://assets/icon.svg" id="1_tsias"]
 [ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="2_7k8c1"]
