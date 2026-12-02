@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="2_0ljxa"]
 [ext_resource type="PackedScene" uid="uid://bb3ngtsq25syx" path="res://scenes/characters/hosts/host_president.tscn" id="3_0ljxa"]
 [ext_resource type="PackedScene" uid="uid://4mexxnq7u1aw" path="res://scenes/components/change_scene_interactable.tscn" id="4_0qepi"]
+[ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="5_ftfob"]
+[ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="6_fkk1g"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ggdn5"]
 
@@ -38,7 +40,7 @@ limit_right = 1280
 limit_bottom = 480
 
 [node name="HostPresident" parent="." unique_id=1525804536 instance=ExtResource("3_0ljxa")]
-position = Vector2(875, 204)
+position = Vector2(773, 226)
 scale = Vector2(4, 4)
 
 [node name="ChangeSceneInteractable" parent="." unique_id=748792428 instance=ExtResource("4_0qepi")]
@@ -60,5 +62,9 @@ position = Vector2(0, -111)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=883892144]
 position = Vector2(1010, 285)
 shape = SubResource("SegmentShape2D_46w7f")
+
+[node name="PauseMenu" parent="." unique_id=347215819 instance=ExtResource("5_ftfob")]
+
+[node name="DebugOverlay" parent="." unique_id=142661693 instance=ExtResource("6_fkk1g")]
 
 [editable path="Parasite"]

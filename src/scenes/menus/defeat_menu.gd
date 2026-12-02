@@ -12,6 +12,9 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 
 	retry_button.grab_focus()
+	
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_on_button_clicked)
 
 func _on_retry_pressed() -> void:
 	GameManager.change_scene("res://scenes/levels/level_1.tscn")
@@ -21,3 +24,6 @@ func _on_main_menu_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _on_button_clicked() -> void:
+	GameManager.play_click()

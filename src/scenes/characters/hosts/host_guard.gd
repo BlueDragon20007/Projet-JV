@@ -4,6 +4,8 @@ extends Host
 @export var stationary := false
 @export var facing_left := false
 
+@onready var gunshot_player: AudioStreamPlayer = $GunshotPlayer
+
 func _ready():
 	super._ready()
 	
@@ -53,3 +55,6 @@ func _flee_from(_pos: Vector2) -> void:
 
 func _on_panic_shout(_shout_pos: Vector2) -> void:
 	return
+	
+func play_gunshot() -> void:
+	gunshot_player.play()

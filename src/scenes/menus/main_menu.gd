@@ -19,9 +19,13 @@ func _ready() -> void:
 	leaderboard_close_button.pressed.connect(_on_leaderboard_closed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	start_button.grab_focus()
+	
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_on_button_clicked)
 
 func _on_start_pressed():
 	GameManager.change_scene("res://scenes/levels/level_1.tscn")
+"res://scenes/menus/main_menu.gd"
 
 func _on_instructions_pressed():
 	GameManager.change_scene("res://scenes/menus/instructions_menu.tscn")
@@ -36,12 +40,19 @@ func _on_options_closed() -> void:
 
 func _on_ranked_pressed():
 	dim.visible = true
+	leaderboard_close_button.grab_focus()
+	
 	var times = GameManager.leaderboard_data.best_times
+	
 	for i in range(5):
-		time_labels[i].text = "%d - %.2f s" % [i + 1, times[i]]
+		if times[i] >= 9999.0:
+			time_labels[i].text = "%d - -- s" % [i + 1]
+		else:
+				time_labels[i].text = "%d - %.2f s" % [i + 1, times[i]]
 	leaderboard_panel.visible = true
 	
 func _on_leaderboard_closed():
+	rank_button.grab_focus()
 	dim.visible = false
 	leaderboard_panel.visible = false
 
@@ -50,3 +61,6 @@ func _on_quit_pressed():
 
 func exit() -> void:
 	get_tree().quit()
+
+func _on_button_clicked() -> void:
+	GameManager.play_click()

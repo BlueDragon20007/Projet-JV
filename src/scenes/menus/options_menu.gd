@@ -18,6 +18,9 @@ func _ready() -> void:
 	sfx_volume_slider.value_changed.connect(_on_sfx_volume_changed)
 	mute_checkbox.toggled.connect(_on_mute_toggled)
 	back_button.pressed.connect(_on_back_pressed)
+	
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_on_button_clicked)
 
 func open() -> void:
 	show()
@@ -36,3 +39,6 @@ func _on_mute_toggled(toggled_on: bool) -> void:
 func _on_back_pressed() -> void:
 	hide()
 	closed.emit()
+
+func _on_button_clicked() -> void:
+	GameManager.play_click()

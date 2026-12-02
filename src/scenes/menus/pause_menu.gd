@@ -10,6 +10,9 @@ func _ready() -> void:
 	resume_button.pressed.connect(resume)
 	options_button.pressed.connect(_on_options_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
+	
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_on_button_clicked)
 
 func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -41,3 +44,6 @@ func _on_options_pressed():
 func _on_options_closed() -> void:
 	if visible:
 		options_button.grab_focus()
+
+func _on_button_clicked() -> void:
+	GameManager.play_click()

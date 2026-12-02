@@ -2,6 +2,8 @@
 
 [ext_resource type="VideoStream" uid="uid://0f2t7lbs8ptd" path="res://assets/videos/world_missiles.ogv" id="1_3ihtr"]
 [ext_resource type="Script" uid="uid://c1xeyvacqk7kb" path="res://scenes/levels/end_scene.gd" id="1_d007p"]
+[ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="3_2rm00"]
+[ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="4_r86dy"]
 
 [node name="EndScene" type="Control" unique_id=1695358681]
 layout_mode = 3
@@ -23,3 +25,7 @@ grow_vertical = 2
 stream = ExtResource("1_3ihtr")
 autoplay = true
 expand = true
+
+[node name="PauseMenu" parent="." unique_id=347215819 instance=ExtResource("3_2rm00")]
+
+[node name="DebugOverlay" parent="." unique_id=142661693 instance=ExtResource("4_r86dy")]

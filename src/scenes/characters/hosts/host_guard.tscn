@@ -4,10 +4,12 @@
 [ext_resource type="Script" uid="uid://h37xgo3sk0xr" path="res://scenes/characters/hosts/host_guard.gd" id="2_mio1k"]
 [ext_resource type="Texture2D" uid="uid://r3iyotcj2031" path="res://assets/characters/pnj/guard.png" id="3_mio1k"]
 [ext_resource type="Script" uid="uid://bfcw6n10kcc5y" path="res://scripts/state_machine/npc/host_shoot.gd" id="4_7hwsg"]
+[ext_resource type="AudioStream" uid="uid://byxpm070vrh0n" path="res://audios/sounds/gun_shot.mp3" id="5_2wqs7"]
 
 [node name="HostGuard" unique_id=1525804536 instance=ExtResource("1_5dpma")]
 script = ExtResource("2_mio1k")
 stationary = false
+facing_left = false
 scream_sounds = Array[AudioStream]([])
 role = "guard"
 
@@ -16,5 +18,9 @@ texture = ExtResource("3_mio1k")
 
 [node name="Shoot" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(790081971) index="4" unique_id=786646971]
 script = ExtResource("4_7hwsg")
+
+[node name="GunshotPlayer" type="AudioStreamPlayer" parent="." index="6" unique_id=196355577]
+stream = ExtResource("5_2wqs7")
+bus = &"SFX"
 
 [editable path="InteractableComponent"]

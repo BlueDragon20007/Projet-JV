@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="6_debug"]
 [ext_resource type="PackedScene" uid="uid://bqbc6c54ni0ij" path="res://scenes/characters/hosts/host_guard.tscn" id="7_v08ud"]
+[ext_resource type="PackedScene" uid="uid://dixp8v7cruhka" path="res://scenes/characters/hosts/host_civilian.tscn" id="8_civ"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
 
@@ -68,10 +69,11 @@ limit_bottom = 480
 
 [node name="HostGuard" parent="." unique_id=1525804536 instance=ExtResource("7_v08ud")]
 position = Vector2(996, 295)
-facing_left = false
 
 [node name="HostGuard2" parent="." unique_id=1146659120 instance=ExtResource("7_v08ud")]
 position = Vector2(841, 294)
-facing_left = false
+
+[node name="HostCivilian" parent="." unique_id=1784321401 instance=ExtResource("8_civ")]
+position = Vector2(280, 308)
 
 [editable path="Parasite"]

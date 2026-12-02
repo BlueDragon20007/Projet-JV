@@ -5,10 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://dnbgbu2ern4vb" path="res://scenes/characters/parasite/parasite.tscn" id="3_para"]
 [ext_resource type="Texture2D" uid="uid://tyukvacpb30w" path="res://assets/objects/vent_grille.png" id="3_yqouf"]
 [ext_resource type="PackedScene" uid="uid://dixp8v7cruhka" path="res://scenes/characters/hosts/host_civilian.tscn" id="4_civ"]
-[ext_resource type="PackedScene" path="res://scenes/characters/hosts/host_engineer.tscn" id="5_eng"]
+[ext_resource type="PackedScene" uid="uid://cma8cswcj5wjw" path="res://scenes/characters/hosts/host_engineer.tscn" id="5_eng"]
 [ext_resource type="PackedScene" uid="uid://dh5mrdcms4p0g" path="res://scenes/objects/broken_elevator.tscn" id="6_elev"]
 [ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="8_pause"]
 [ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="9_debug"]
+[ext_resource type="PackedScene" uid="uid://bqbc6c54ni0ij" path="res://scenes/characters/hosts/host_guard.tscn" id="11_guard"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
 
@@ -60,6 +61,10 @@ position = Vector2(150, 308)
 
 [node name="HostEngineer" parent="." unique_id=18302336 instance=ExtResource("5_eng")]
 position = Vector2(700, 308)
+
+[node name="HostGuard1" parent="." unique_id=1784321302 instance=ExtResource("11_guard")]
+position = Vector2(910, 308)
+facing_left = true
 
 [node name="Parasite" parent="." unique_id=1308481 instance=ExtResource("3_para")]
 position = Vector2(112, 274)

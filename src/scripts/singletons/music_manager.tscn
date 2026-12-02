@@ -7,6 +7,6 @@
 process_mode = 3
 script = ExtResource("1_wr8bm")
 
-[node name="MainTheme" type="AudioStreamPlayer2D" parent="." unique_id=461868266]
+[node name="MainTheme" type="AudioStreamPlayer" parent="." unique_id=653477462]
 stream = ExtResource("2_kvt4n")
 bus = &"Music"

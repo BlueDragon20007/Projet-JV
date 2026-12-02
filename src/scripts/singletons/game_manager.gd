@@ -43,6 +43,8 @@ var options_scene = preload("res://scenes/menus/options_menu.tscn")
 var options_layer = null
 var options_menu = null
 
+var click_player: AudioStreamPlayer
+
 func verify_save_directory(path: String) -> void:
 	var err := DirAccess.make_dir_recursive_absolute(path)
 	if err != OK:
@@ -78,6 +80,11 @@ func _ready():
 	options_layer.add_child(options_menu)
 	options_menu.visible = false
 	
+	click_player = AudioStreamPlayer.new()
+	click_player.stream = load("res://audios/sounds/click.ogg")
+	click_player.bus = "SFX"
+	add_child(click_player)
+	
 func _process(delta: float) -> void:
 	if game_started and not get_tree().paused:
 		time += delta
@@ -89,6 +96,11 @@ func _input(event):
 	var scene = get_tree().current_scene
 	if scene == null:
 		return
+		
+	if event.is_action_pressed("mute"):
+		get_viewport().set_input_as_handled()
+		var master_bus = AudioServer.get_bus_index("Master")
+		AudioServer.set_bus_mute(master_bus, not AudioServer.is_bus_mute(master_bus))
 	
 	var current_path = scene.scene_file_path
 	if current_path.begins_with("res://scenes/menus/"):
@@ -107,11 +119,6 @@ func _input(event):
 		if next_path != "":
 			get_viewport().set_input_as_handled()
 			change_scene(next_path)
-			
-	if event.is_action_pressed("mute"):
-		get_viewport().set_input_as_handled()
-		var master_bus = AudioServer.get_bus_index("Master")
-		AudioServer.set_bus_mute(master_bus, not AudioServer.is_bus_mute(master_bus))
 
 func _get_next_level(path):
 	var index = LEVEL_ORDER.find(path)
@@ -131,6 +138,9 @@ func close_options() -> void:
 
 func is_options_open() -> bool:
 	return options_menu != null and options_menu.visible
+	
+func play_click() -> void:
+	click_player.play()
 
 func change_scene(path):
 	if is_changing:

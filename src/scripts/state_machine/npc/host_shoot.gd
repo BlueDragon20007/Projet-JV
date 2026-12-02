@@ -4,6 +4,8 @@ extends HostBaseState
 const AIM_TIME = 1.0
 var aim_timer = 0.0
 
+var shot_fired = false
+
 func enter() -> void:
 	host.animation_player.play("shoot")
 	aim_timer = AIM_TIME
@@ -18,5 +20,7 @@ func physics_update(delta: float) -> void:
 	
 	aim_timer -= delta
 	
-	if aim_timer <= 0.0:
+	if aim_timer <= 0.0 and not shot_fired:
+		shot_fired = true
+		host.play_gunshot()
 		parasite.die()

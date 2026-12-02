@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cbne3khxabgo4" path="res://assets/backgrounds/hand.png" id="2_p3gk4"]
 [ext_resource type="Texture2D" uid="uid://oig1lodoeyor" path="res://assets/backgrounds/button.png" id="2_y3g4p"]
 [ext_resource type="Texture2D" uid="uid://cs2qmy0ah8014" path="res://assets/ui/key_e.tres" id="4_y3g4p"]
+[ext_resource type="PackedScene" uid="uid://byhja65extxgh" path="res://scenes/menus/pause_menu.tscn" id="5_56rhi"]
+[ext_resource type="PackedScene" uid="uid://cuyhii0j8ma67" path="res://scenes/ui/debug_overlay.tscn" id="6_xvrig"]
 
 [node name="ButtonMinigame" type="Node2D" unique_id=1833455361]
 script = ExtResource("1_j0udw")
@@ -24,3 +26,7 @@ flip_h = true
 position = Vector2(478, 118)
 scale = Vector2(4, 4)
 texture = ExtResource("4_y3g4p")
+
+[node name="PauseMenu" parent="." unique_id=347215819 instance=ExtResource("5_56rhi")]
+
+[node name="DebugOverlay" parent="." unique_id=142661693 instance=ExtResource("6_xvrig")]
