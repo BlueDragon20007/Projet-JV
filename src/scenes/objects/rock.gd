@@ -7,9 +7,6 @@ extends RigidBody2D
 func _ready() -> void:
 	interactable_component.interact.connect(_on_interacted)
 
-func _process(delta: float) -> void:
-	pass
-
 func _on_interacted(interactor):
 	if not interactor or not interactor.current_host:
 		return

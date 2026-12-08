@@ -190,6 +190,18 @@ theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
 theme_override_font_sizes/font_size = 13
 text = "P / Échap"
 
+[node name="MuteLabel" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/RightGrid" unique_id=846654981]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "Sourdine :"
+
+[node name="MuteKeys" type="Label" parent="ContentMargin/MainVBox/CardPanel/CardVBox/ControlsRow/RightGrid" unique_id=257854997]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_font_sizes/font_size = 13
+text = "M"
+
 [node name="BackButton" type="Button" parent="ContentMargin/MainVBox" unique_id=2128752415]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(140, 0)

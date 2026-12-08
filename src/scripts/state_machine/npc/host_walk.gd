@@ -1,8 +1,8 @@
 class_name HostWalk
 extends HostBaseState
 
-var base_position := 0
-var target_x := 0
+var base_position := 0.0
+var target_x := 0.0
 
 const MIN_DISTANCE := 20.0
 const MAX_DISTANCE := 200.0
@@ -23,7 +23,7 @@ func enter():
 	target_x = host.position.x + offset
 
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	if host.ray.is_colliding():
 		host.velocity.x = 0
 		Transitioned.emit(self, "idle")

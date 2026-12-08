@@ -77,13 +77,11 @@ func generate_building(start_pos: Vector2i, total_width_units: int, total_floors
 	
 	for floor_idx in range(total_floors):
 		var floor_base_y = start_pos.y - (floor_idx * floor_height) - b_size.y
-		var is_top_floor = (floor_idx == total_floors - 1)
 		
-		var rows_per_floor = floor_height / b_size.y
+		var rows_per_floor = floor_height / float(b_size.y)
 		
 		for r in range(rows_per_floor):
 			var current_y = floor_base_y - (r * b_size.y)
-			var is_top_row = (r == rows_per_floor - 1)
 			
 			var x_unit = 0
 			while x_unit < total_width_units:
@@ -124,16 +122,16 @@ func generate_building(start_pos: Vector2i, total_width_units: int, total_floors
 		var interior_width = total_width_units - (b_size.x * 2 if has_borders else 0)
 		const win_w := 2
 		var min_gap = maxi(1, window_spacing)
-		var win_count = (interior_width + min_gap) / (win_w + min_gap) if interior_width >= win_w else 0
+		var win_count = int((interior_width + min_gap) / float(win_w + min_gap)) if interior_width >= win_w else 0
 
 		if win_count > 0:
 			var win_xs: Array[int] = []
 			if win_count == 1:
-				win_xs.append(interior_start + (interior_width - win_w) / 2)
+				win_xs.append(interior_start + (interior_width - win_w) / 2.0)
 			else:
-				var gap = (interior_width - win_count * win_w) / (win_count - 1)
+				var gap = (interior_width - win_count * win_w) / float(win_count - 1)
 				var group_width = win_count * win_w + (win_count - 1) * gap
-				var left_margin = (interior_width - group_width) / 2
+				var left_margin = (interior_width - group_width) / 2.0
 				for i in range(win_count):
 					win_xs.append(interior_start + left_margin + i * (win_w + gap))
 
@@ -154,13 +152,13 @@ func _place_single_block(origin: Vector2i, tile_coord: Vector2i, size: Vector2i)
 			var target_pos = origin + Vector2i(x, y)
 			tile_map_layer.set_cell(target_pos, source_id, tile_coord + Vector2i(x, y))
 
-func place_door(position : Vector2i, tile : Vector2i):
+func place_door(pos : Vector2i, tile : Vector2i):
 	for i in 2:
 		for j in 4:
-			var target_pos = position + Vector2i(i, -j)
+			var target_pos = pos + Vector2i(i, -j)
 			tile_map_layer.set_cell(target_pos, source_id, tile + Vector2i(i, 3 - j))
 
-func place_window(position: Vector2i, top_atlas: Vector2i, bottom_atlas: Vector2i) -> void:
+func place_window(pos: Vector2i, top_atlas: Vector2i, bottom_atlas: Vector2i) -> void:
 	for x in 2:
-		tile_map_layer.set_cell(position + Vector2i(x, 0), source_id, top_atlas + Vector2i(x, 0))
-		tile_map_layer.set_cell(position + Vector2i(x, 1), source_id, bottom_atlas + Vector2i(x, 0))
+		tile_map_layer.set_cell(pos + Vector2i(x, 0), source_id, top_atlas + Vector2i(x, 0))
+		tile_map_layer.set_cell(pos + Vector2i(x, 1), source_id, bottom_atlas + Vector2i(x, 0))

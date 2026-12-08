@@ -10,6 +10,7 @@ extends Control
 @onready var leaderboard_panel: PanelContainer = $CenterContainer/LeaderboardPanel
 @onready var time_labels: Array[Label] = [%Time1, %Time2, %Time3, %Time4, %Time5]
 @onready var dim: ColorRect = $Dim
+@onready var menu_buttons_box: VBoxContainer = $CenterContainer/VBoxContainer
 
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
@@ -39,9 +40,6 @@ func _on_options_closed() -> void:
 	options_button.grab_focus()
 
 func _on_ranked_pressed():
-	dim.visible = true
-	leaderboard_close_button.grab_focus()
-	
 	var times = GameManager.leaderboard_data.best_times
 	
 	for i in range(5):
@@ -49,12 +47,17 @@ func _on_ranked_pressed():
 			time_labels[i].text = "%d - --" % [i + 1]
 		else:
 				time_labels[i].text = "%d - %.2f s" % [i + 1, times[i]]
+	
+	dim.visible = true
+	menu_buttons_box.visible = false
 	leaderboard_panel.visible = true
+	leaderboard_close_button.grab_focus()
 	
 func _on_leaderboard_closed():
-	rank_button.grab_focus()
 	dim.visible = false
+	menu_buttons_box.visible = true
 	leaderboard_panel.visible = false
+	rank_button.grab_focus()
 
 func _on_quit_pressed():
 	exit()

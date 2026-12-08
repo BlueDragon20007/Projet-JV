@@ -53,7 +53,7 @@ func update_facing_direction() -> void:
 	elif velocity.x < 0:
 		sprite.scale.x = -abs(sprite.scale.x)
 
-func _on_interacted(interactor) -> void:
+func _on_interacted(_interactor) -> void:
 	state_machine.on_child_transition(state_machine.current_state, "possessed")
 
 func _assign_random_scream() -> void:

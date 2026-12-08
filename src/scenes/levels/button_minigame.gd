@@ -3,12 +3,17 @@ extends Node2D
 
 @onready var hand: Sprite2D = $Hand
 @onready var hand_position := hand.position
+@onready var press: Sprite2D = $Press
 
 var end_position := 110.0
 var defeat_position := -20
 var max_shake := 0.6
 
-func _physics_process(delta: float) -> void:
+func _ready() -> void:
+	if GameManager.is_on_arcade():
+		press.texture = load("res://assets/ui/key_x.tres")
+
+func _physics_process(_delta: float) -> void:
 	apply_hand_shake()
 	if Input.is_action_just_pressed("interact"):
 		hand_position.y += 4

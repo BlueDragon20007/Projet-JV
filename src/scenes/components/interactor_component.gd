@@ -8,7 +8,7 @@ signal interact
 func _ready() -> void:
 	pass
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if activated: current_interactable = get_closest_interactable()
 	if Input.is_action_just_pressed("interact") and current_interactable:
 		activate_interact()
